@@ -320,6 +320,10 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   position: absolute; left: 8px; bottom: 8px; font-size: 13px; line-height: 1; padding: 4px 6px; border-radius: 8px;
   background: rgb(255 255 255 / 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
 }
+.karte-gemeinsam {
+  position: absolute; left: 40px; bottom: 8px; font-size: 13px; line-height: 1; padding: 4px 6px; border-radius: 8px;
+  background: rgb(255 255 255 / 0.85); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
 .karte-text { padding: 8px 2px 0; }
 .karte-titel { margin: 0; font-size: 15px; font-weight: 600; line-height: 1.25; letter-spacing: -0.01em; }
 .karte-meta { margin: 3px 0 0; font-size: 13px; color: var(--text-2); }
@@ -385,6 +389,7 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
 .pillen { display: flex; flex-wrap: wrap; gap: 6px; }
 .pille { font-size: 13px; font-weight: 500; padding: 4px 10px; border-radius: 12px; background: var(--fuellung); }
 .pille.gruen { background: var(--gruen-weich); color: var(--gruen); }
+.pille.gemeinsam { background: color-mix(in srgb, var(--rot) 14%, transparent); color: var(--rot); }
 .detail-titel { margin: 10px 0 2px; font-size: 32px; line-height: 1.12; font-weight: 700; letter-spacing: 0.005em; }
 .detail-untertitel { margin: 0 0 16px; font-size: 19px; color: var(--text-2); }
 .kennzahlen { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 8px; margin: 18px 0 16px; }
@@ -436,6 +441,23 @@ button { background: none; border: 0; padding: 0; cursor: pointer; }
   font-size: 17px; line-height: 1.4; resize: vertical; outline: none;
 }
 .notiz:focus, .eingabe:focus { box-shadow: 0 0 0 2px var(--akzent); }
+
+/* ---------- Haushalt ---------- */
+.sync-punkt { width: 10px; height: 10px; border-radius: 50%; flex: none; background: var(--text-3); }
+.sync-punkt.synchronisiert { background: var(--gruen-hell); }
+.sync-punkt.ausstehend, .sync-punkt.verbinde { background: var(--akzent); }
+.sync-punkt.fehler { background: var(--rot); }
+.mitglied-avatar {
+  width: 32px; height: 32px; border-radius: 50%; flex: none; display: grid; place-items: center;
+  background: var(--akzent-weich); color: var(--akzent); font-weight: 600; font-size: 15px;
+}
+.einladung-code { font: 600 22px/1.3 ui-monospace, 'SF Mono', Menlo, monospace; letter-spacing: 0.12em; }
+.blatt-formular { display: flex; flex-direction: column; gap: 12px; padding-top: 4px; }
+.blatt-formular .knopf-reihe { margin: 0; }
+.code-eingabe { font-size: 24px; letter-spacing: 0.25em; text-align: center; font-variant-numeric: tabular-nums; }
+.formular-fehler { margin: 0 4px; color: var(--rot); font-size: 15px; }
+.formular-fehler:empty { display: none; }
+.blatt-links { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
 
 /* ---------- Zu Hause ---------- */
 .vorrat-auswahl:not(:empty) { background: var(--flaeche); border-radius: 14px; padding: 12px; margin-bottom: 14px; }
@@ -641,3 +663,178 @@ body[data-route='neu'] .buehne, body[data-route='bearbeiten'] .buehne { padding-
   a.zeile:hover, .zeile-knopf:hover { background: var(--fuellung-2); }
   .tab:not(.aktiv):hover { background: var(--fuellung-2); }
 }
+
+/* =========================================================
+   Swipen & gemeinsame Rezepte (ansichtSwipe.ts, match.ts)
+   ========================================================= */
+.nur-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: -1px; }
+
+/* Einstieg: Kapsel neben dem grossen Titel und in «Meine» */
+.titelblock.mit-aktion { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.swipe-einstieg {
+  display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px 0 11px; border-radius: 17px;
+  background: var(--akzent-weich); color: var(--akzent); font-size: 15px; font-weight: 600;
+  transition: transform 0.1s, opacity 0.15s;
+}
+.swipe-einstieg .icon { width: 20px; height: 20px; }
+.swipe-einstieg:active { transform: scale(0.96); opacity: 0.8; }
+.hinweis-text .swipe-einstieg { margin-top: 10px; }
+.gemeinsam-hinweis .hinweis-emoji { color: inherit; }
+.abschnitt-links { display: inline-flex; gap: 16px; }
+
+/* Seite */
+@media (max-width: 899px) { body[data-route='swipe'] .tabbar { transform: translateY(100%); } }
+body[data-route='swipe'] .buehne { padding-bottom: 0; }
+.swipe-seite {
+  display: flex; flex-direction: column; max-width: 620px; margin: 0 auto;
+  height: 100vh; height: 100dvh; min-height: 560px; overflow: hidden;
+}
+.swipe-seite .navbar { position: relative; flex: none; }
+.swipe-kopf { flex: none; padding: 6px var(--rand-x) 0; }
+.swipe-chips { margin-bottom: 4px; }
+.swipe-hinweis {
+  display: flex; align-items: flex-start; gap: 10px; margin: 4px 0 2px; padding: 10px 8px 10px 12px;
+  border-radius: 14px; background: var(--flaeche); font-size: 14px; color: var(--text-2); line-height: 1.35;
+}
+.swipe-hinweis p { margin: 0; flex: 1; }
+.swipe-hinweis a { font-weight: 600; white-space: nowrap; }
+.swipe-hinweis-icon { font-size: 20px; line-height: 1.1; }
+.swipe-hinweis-zu { width: 28px; height: 28px; flex: none; border-radius: 50%; display: grid; place-items: center; color: var(--text-3); margin: -4px 0; }
+.swipe-hinweis-zu .icon { width: 16px; height: 16px; }
+
+/* Stapel */
+.swipe-buehne { position: relative; flex: 1 1 auto; min-height: 0; padding: 12px var(--rand-x) 8px; display: flex; justify-content: center; }
+.swipe-stapel { position: relative; width: 100%; max-width: 420px; height: 100%; }
+.swipe-karte {
+  position: absolute; inset: 0 0 22px; border-radius: 24px; overflow: hidden; background: var(--flaeche);
+  box-shadow: 0 2px 6px rgb(0 0 0 / 0.06), 0 18px 40px -18px rgb(0 0 0 / 0.38);
+  touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none;
+  cursor: grab; will-change: transform;
+  transform-origin: 50% 60%;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 0.38s var(--feder), opacity 0.3s;
+}
+.swipe-karte[data-tiefe='1'] { transform: translate3d(0, 20px, 0) scale(0.95); }
+.swipe-karte[data-tiefe='2'] { transform: translate3d(0, 40px, 0) scale(0.9); }
+.swipe-karte[data-tiefe='3'] { transform: translate3d(0, 40px, 0) scale(0.9); opacity: 0; } /* vorgeladen */
+.swipe-karte:not(.oben) { pointer-events: none; }
+.swipe-karte.zieht { cursor: grabbing; }
+.swipe-karte.fliegt { pointer-events: none; }
+.swipe-karte:focus-visible { outline: 3px solid var(--akzent); outline-offset: 3px; }
+.swipe-bild { position: absolute; inset: 0; }
+.swipe-bild .bild-emoji { font-size: 120px; }
+.swipe-bild img { -webkit-user-drag: none; pointer-events: none; }
+.swipe-karte::after {
+  content: ''; position: absolute; inset: 38% 0 0; pointer-events: none;
+  background: linear-gradient(transparent, rgb(0 0 0 / 0.25) 30%, rgb(0 0 0 / 0.78));
+}
+.swipe-info { position: absolute; left: 0; right: 0; bottom: 0; z-index: 1; padding: 18px 20px 20px; color: #fff; }
+.swipe-pillen { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+.swipe-pille {
+  font-size: 13px; font-weight: 600; padding: 4px 10px; border-radius: 12px;
+  background: rgb(255 255 255 / 0.22); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
+}
+.swipe-pille.gruen { background: rgb(36 138 61 / 0.88); color: #fff; }
+.swipe-titel { margin: 0; font-size: 28px; line-height: 1.12; font-weight: 700; letter-spacing: 0.005em; text-shadow: 0 1px 14px rgb(0 0 0 / 0.35); }
+.swipe-unter { margin: 4px 0 0; font-size: 16px; opacity: 0.92; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.swipe-meta { display: flex; align-items: center; margin: 8px 0 0; font-size: 15px; font-weight: 500; opacity: 0.92; white-space: pre; }
+.swipe-meta .icon { width: 17px; height: 17px; }
+.stempel {
+  position: absolute; top: 26px; z-index: 2; padding: 4px 14px; border: 4px solid currentColor; border-radius: 12px;
+  font: 800 36px/1.05 var(--rund); letter-spacing: 0.08em; opacity: 0; pointer-events: none;
+  background: rgb(0 0 0 / 0.12); text-shadow: 0 1px 6px rgb(0 0 0 / 0.25);
+}
+.stempel-ja { left: 22px; color: #30d158; transform: rotate(-14deg); }
+.stempel-nein { right: 22px; color: #ff453a; transform: rotate(14deg); }
+
+/* Leer */
+.swipe-leer { position: absolute; inset: 12px var(--rand-x) 8px; display: none; align-items: center; justify-content: center; }
+.swipe-leer.sichtbar { display: flex; }
+.swipe-leer .leer { padding: 24px; gap: 4px; }
+.swipe-leer .text-knopf { margin-top: 4px; }
+
+/* Knöpfe */
+.swipe-unten { flex: none; padding: 4px var(--rand-x) calc(var(--sicher-unten) + 16px); }
+.swipe-zaehler { margin: 0 0 10px; text-align: center; font-size: 13px; color: var(--text-2); min-height: 1.3em; white-space: pre; }
+.swipe-zaehler a { font-weight: 600; }
+.swipe-knoepfe { display: flex; justify-content: center; align-items: center; gap: 28px; }
+.swipe-knopf {
+  width: 66px; height: 66px; border-radius: 50%; display: grid; place-items: center; flex: none;
+  background: var(--flaeche); box-shadow: 0 2px 6px rgb(0 0 0 / 0.06), 0 10px 24px -10px rgb(0 0 0 / 0.3);
+  transition: transform 0.15s var(--feder), opacity 0.2s;
+}
+.swipe-knopf .icon { width: 30px; height: 30px; stroke-width: 2.6; }
+.swipe-knopf.nein { color: var(--rot); }
+.swipe-knopf.ja { color: var(--gruen-hell); }
+.swipe-knopf.klein { width: 48px; height: 48px; color: var(--text-2); }
+.swipe-knopf.klein .icon { width: 22px; height: 22px; stroke-width: 2.2; }
+.swipe-knopf:not(:disabled):active { transform: scale(0.9); }
+.swipe-knopf:disabled { opacity: 0.35; cursor: default; }
+@media (hover: hover) {
+  .swipe-knopf:not(:disabled):hover { transform: scale(1.06); }
+}
+@media (max-height: 640px) {
+  .swipe-titel { font-size: 23px; }
+  .swipe-knopf { width: 56px; height: 56px; }
+  .swipe-knoepfe { gap: 22px; }
+}
+
+/* Match-Meldung */
+.match-huelle {
+  position: fixed; inset: 0; z-index: 70; display: grid; place-items: center; padding: 24px;
+  padding-top: calc(var(--sicher-oben) + 24px); padding-bottom: calc(var(--sicher-unten) + 24px);
+  background: radial-gradient(120% 80% at 50% 30%, rgb(255 120 60 / 0.97), rgb(196 30 90 / 0.98));
+  opacity: 0; transition: opacity 0.3s ease; overflow: hidden;
+}
+.match-huelle.offen { opacity: 1; }
+.match-huelle.zu { opacity: 0; transition-duration: 0.22s; }
+.match-inhalt {
+  position: relative; z-index: 1; width: 100%; max-width: 380px; text-align: center; color: #fff;
+  transform: scale(0.9) translateY(16px); transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.25);
+}
+.match-huelle.offen .match-inhalt { transform: none; }
+.match-titel { margin: 0; font-size: 34px; line-height: 1.1; font-weight: 800; letter-spacing: 0.005em; text-shadow: 0 2px 18px rgb(0 0 0 / 0.2); }
+.match-text { margin: 8px auto 22px; font-size: 17px; opacity: 0.95; max-width: 30ch; }
+.match-bild {
+  position: relative; width: min(64vw, 240px); aspect-ratio: 1; margin: 0 auto 28px; border-radius: 50%;
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.9), 0 24px 50px -16px rgb(0 0 0 / 0.5);
+}
+.match-bild .bild { position: absolute; inset: 0; border-radius: 50%; }
+.match-bild .bild-emoji { font-size: 90px; }
+.match-herz {
+  position: absolute; right: 4%; bottom: 4%; width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 28px; color: #ff375f; background: #fff;
+  box-shadow: 0 8px 20px -6px rgb(0 0 0 / 0.4);
+  animation: matchHerz 0.9s 0.25s cubic-bezier(0.2, 0.9, 0.3, 1.4) both;
+}
+@keyframes matchHerz {
+  0% { transform: scale(0); }
+  60% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+.match-knoepfe { display: flex; flex-direction: column; gap: 10px; }
+.match-knoepfe .knopf-primaer { background: #fff; color: #b0164f; }
+.match-knoepfe .match-weiter { background: rgb(255 255 255 / 0.2); color: #fff; }
+.konfetti { position: absolute; inset: 0; pointer-events: none; }
+.konfetti-teil, .konfetti-herz {
+  position: absolute; top: -24px; left: var(--x); opacity: 0;
+  animation: konfettiFall var(--dauer) var(--verz) cubic-bezier(0.25, 0.4, 0.5, 1) forwards;
+}
+.konfetti-teil { width: 9px; height: 14px; border-radius: 2px; background: var(--farbe); }
+.konfetti-herz { font-size: 22px; color: var(--farbe); top: auto; bottom: -30px; animation-name: herzSteigen; }
+@keyframes konfettiFall {
+  0% { opacity: 1; transform: translate3d(0, 0, 0) rotate(0); }
+  85% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), 105vh, 0) rotate(var(--dreh)); }
+}
+@keyframes herzSteigen {
+  0% { opacity: 0; transform: translate3d(0, 0, 0) scale(0.6); }
+  15% { opacity: 1; }
+  100% { opacity: 0; transform: translate3d(var(--drift), -80vh, 0) scale(1.2); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .konfetti { display: none; }
+  .match-inhalt { transform: none; }
+  .swipe-karte { transition: opacity 0.15s; }
+}
+/* ---------- Ende Swipen ---------- */

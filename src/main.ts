@@ -1,14 +1,17 @@
 import './styles.css';
+import { haushaltStarten } from './daten/haushalt';
 import { beobachten, zustand } from './daten/zustand';
 import { ansichtDetail } from './ui/ansichtDetail';
 import { ansichtEditor } from './ui/ansichtEditor';
 import { ansichtEinkauf } from './ui/ansichtEinkauf';
 import { ansichtMeine, themaAnwenden } from './ui/ansichtMeine';
 import { ansichtRezepte } from './ui/ansichtRezepte';
+import { ansichtSwipe } from './ui/ansichtSwipe';
 import { ansichtWoche } from './ui/ansichtWoche';
 import { ansichtZuhause } from './ui/ansichtZuhause';
 import { h } from './ui/dom';
 import { icon, type IconName } from './ui/icons';
+import { matchMeldungenStarten } from './ui/match';
 import { routeLesen, type Ansicht } from './ui/router';
 
 themaAnwenden();
@@ -56,6 +59,8 @@ function navigieren() {
   } else if (name === 'rezept') {
     ansicht = ansichtHolen('rezept', ansichtDetail);
     params.set('id', arg);
+  } else if (name === 'swipe') {
+    ansicht = ansichtHolen('swipe', ansichtSwipe);
   } else if (name === 'neu' || name === 'bearbeiten') {
     key = 'editor';
     ansicht = ansichtHolen('editor', ansichtEditor);
@@ -80,9 +85,10 @@ function navigieren() {
   aktiv = { key, ansicht };
   ansicht.anzeigen(params);
   if (neu) window.scrollTo(0, tab ? (scrollPos.get(key) ?? 0) : 0);
-  document.title = tab ? `${tab.titel} · Chuchi` : 'Chuchi';
+  document.title = tab ? `${tab.titel} · Chuchi` : name === 'swipe' ? 'Swipen · Chuchi' : 'Chuchi';
+  const aktiverTab = tab ? name : name === 'swipe' ? 'rezepte' : letzterTab;
   for (const k of tabKnoepfe) {
-    const an = k.dataset.tab === (tab ? name : letzterTab);
+    const an = k.dataset.tab === aktiverTab;
     k.classList.toggle('aktiv', an);
     if (an) k.setAttribute('aria-current', 'page');
     else k.removeAttribute('aria-current');
@@ -105,8 +111,11 @@ for (const k of tabKnoepfe) {
 
 window.addEventListener('hashchange', navigieren);
 beobachten(badgeAktualisieren);
+beobachten(themaAnwenden); // Darstellung kann auch von einem anderen Gerät kommen
 badgeAktualisieren();
+matchMeldungenStarten();
 navigieren();
+haushaltStarten();
 
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js').catch(() => {}));

@@ -1,9 +1,12 @@
 // Meine: Favoriten, zuletzt angesehen, eigene Rezepte, Einstellungen, Datensicherung, Info.
 import { KATEGORIEN, STANDARD_GRUNDVORRAT, ZUTATEN } from '../daten/zutaten';
+import { haushaltLesen } from '../daten/haushalt';
+import { gemeinsameRezepte, haushaltStatus, swipesBeobachten } from '../daten/swipes';
 import { aendern, beobachten, ersetzen, grundvorrat, normalisieren, rezeptNachId, zustand } from '../daten/zustand';
 import type { Kategorie, Rezept } from '../typen';
 import { blattOeffnen } from './blatt';
 import { h, leeren } from './dom';
+import { haushaltBereich } from './haushaltBereich';
 import { icon } from './icons';
 import { rezeptKarte, rezeptZeile } from './karte';
 import type { Ansicht } from './router';
@@ -19,6 +22,7 @@ export function themaAnwenden(): void {
 export function ansichtMeine(): Ansicht {
   const s = seite('Meine');
   const inhalt = h('div', {});
+  const haushalt = haushaltBereich();
   s.inhalt.append(inhalt);
 
   function karussell(titel: string, rezepte: Rezept[], mehr?: string) {
@@ -28,6 +32,28 @@ export function ansichtMeine(): Ansicht {
       h('div', { class: 'karussell' }, rezepte.map((r) => rezeptKarte(r))));
   }
 
+  /** Gemeinsame Rezepte (Matches), neuester zuerst, mit Einstieg ins Swipen. */
+  function gemeinsamBlock(): HTMLElement {
+    const rezepte = gemeinsameRezepte().map(rezeptNachId).filter((r): r is Rezept => !!r);
+    if (rezepte.length) {
+      return h('div', { class: 'gruppe-block gemeinsam-block' },
+        h('div', { class: 'abschnitt-kopf' }, h('h2', { class: 'abschnitt' }, `Gemeinsame Rezepte · ${rezepte.length}`),
+          h('span', { class: 'abschnitt-links' },
+            rezepte.length > 2 ? h('a', { class: 'text-knopf', href: '#/rezepte?gemeinsam=1' }, 'Alle') : null,
+            h('a', { class: 'text-knopf', href: '#/swipe' }, 'Swipen'))),
+        h('div', { class: 'karussell' }, rezepte.map((r) => rezeptKarte(r))));
+    }
+    const st = haushaltStatus();
+    const text = st.haushalt && st.partnerName
+      ? `Swipt beide durch die Rezepte – was dir und ${st.partnerName} gefällt, landet hier.`
+      : st.konfiguriert
+        ? 'Swipe durch die Rezepte und verbinde dich unten im Haushalt mit deinem Partner – was euch beiden gefällt, landet hier.'
+        : 'Swipe durch die Rezepte – was euch beiden gefällt, landet hier, sobald ihr als Haushalt verbunden seid.';
+    return h('div', { class: 'hinweis-karte gemeinsam-hinweis' }, h('div', { class: 'hinweis-emoji' }, '💞'),
+      h('div', { class: 'hinweis-text' }, h('strong', {}, 'Gemeinsame Rezepte'), h('p', {}, text),
+        h('a', { class: 'swipe-einstieg', href: '#/swipe' }, icon('karten'), h('span', {}, 'Swipen'))));
+  }
+
   function zeichnen() {
     const z = zustand();
     leeren(inhalt);
@@ -35,6 +61,7 @@ export function ansichtMeine(): Ansicht {
     const zuletzt = z.zuletzt.map(rezeptNachId).filter((r): r is Rezept => !!r);
 
     inhalt.append(
+      gemeinsamBlock(),
       karussell(`Favoriten · ${fav.length}`, fav) ??
         h('div', { class: 'hinweis-karte' }, h('div', { class: 'hinweis-emoji' }, '♥'),
           h('div', {}, h('strong', {}, 'Noch keine Favoriten'), h('p', {}, 'Tippe bei einem Rezept auf das Herz, um es hier zu sammeln.'))),
@@ -43,6 +70,7 @@ export function ansichtMeine(): Ansicht {
         ...z.eigeneRezepte.map((r) => rezeptZeile(r)),
         h('a', { class: 'zeile zeile-knopf akzent', href: '#/neu' }, icon('plus', 'zeile-icon'), h('span', { class: 'zeile-text' }, 'Neues Rezept erfassen')),
       ], z.eigeneRezepte.length ? null : 'Erfasse deine eigenen Lieblingsrezepte – oder kopiere ein bestehendes Rezept und passe es an.'),
+      haushalt,
       gruppe('Einstellungen', [
         h('div', { class: 'zeile' }, h('span', { class: 'zeile-text' }, 'Darstellung'),
           segmente([{ wert: 'auto' as const, name: 'Auto' }, { wert: 'hell' as const, name: 'Hell' }, { wert: 'dunkel' as const, name: 'Dunkel' }],
@@ -56,7 +84,9 @@ export function ansichtMeine(): Ansicht {
       gruppe('Daten', [
         h('button', { class: 'zeile zeile-knopf', onClick: exportieren }, h('span', { class: 'zeile-text' }, 'Daten exportieren'), icon('pfeilRunter', 'zeile-pfeil')),
         h('button', { class: 'zeile zeile-knopf', onClick: importieren }, h('span', { class: 'zeile-text' }, 'Daten importieren'), icon('pfeilHoch', 'zeile-pfeil')),
-      ], 'Favoriten, Notizen, eigene Rezepte, Wochenplan und Einkaufsliste werden nur auf diesem Gerät gespeichert. Mit dem Export kannst du sie auf ein anderes Gerät übertragen. Eigene Fotos sind nicht im Export enthalten.'),
+      ], haushaltLesen().konto
+        ? 'Alle Daten liegen auch auf diesem Gerät und sind offline verfügbar. Der Export ist eine zusätzliche Sicherung. Eigene Fotos sind nicht im Export enthalten.'
+        : 'Favoriten, Notizen, eigene Rezepte, Wochenplan und Einkaufsliste werden nur auf diesem Gerät gespeichert. Mit dem Export kannst du sie auf ein anderes Gerät übertragen. Eigene Fotos sind nicht im Export enthalten.'),
       gruppe('Über Chuchi', [
         h('div', { class: 'zeile info-text' },
           h('p', {}, 'Die Rezepte in Chuchi sind eigene Rezepte im Stil der klassischen Schweizer, Thai- und italienischen Küche. Chuchi ist nicht mit Betty Bossi oder dem Tiptopf verbunden; der Link «Original bei Betty Bossi suchen» öffnet nur eine Websuche.'),
@@ -110,7 +140,9 @@ export function ansichtMeine(): Ansicht {
       if (!datei) return;
       try {
         const neu = normalisieren(JSON.parse(await datei.text()));
-        if (!confirm('Alle Daten auf diesem Gerät durch den Import ersetzen?')) return;
+        if (!confirm(haushaltLesen().haushalt
+          ? 'Alle Daten durch den Import ersetzen? Im Haushalt gilt das auch für die geteilten Daten.'
+          : 'Alle Daten auf diesem Gerät durch den Import ersetzen?')) return;
         ersetzen(neu);
         themaAnwenden();
         toast('Daten importiert');
@@ -123,5 +155,6 @@ export function ansichtMeine(): Ansicht {
 
   zeichnen();
   beobachten(() => { if (s.el.isConnected) zeichnen(); });
+  swipesBeobachten(() => { if (s.el.isConnected) zeichnen(); });
   return { el: s.el, titel: 'Meine', anzeigen() { zeichnen(); } };
 }

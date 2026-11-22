@@ -1,7 +1,9 @@
 // Rezeptdetail: Bild, Portionen umrechnen, Zutaten abhaken, Schritte, Notizen, Bildquelle.
-import { dateiSeite, lizenz, wikiBild } from '../daten/bilder';
+import { BILD_KATALOG } from '../daten/bild-katalog';
+import { commonsSeite, dateiSeite, lizenz, wikiBild, type Lizenz } from '../daten/bilder';
 import { fotoLoeschen, fotoSpeichern, fotoUrl } from '../daten/fotos';
 import { GAENGE, KUECHEN, SAISONS, SCHWIERIGKEITEN, zeitText } from '../daten/texte';
+import { istGemeinsam } from '../daten/swipes';
 import { aendern, alleRezepte, rezeptNachId, zustand } from '../daten/zustand';
 import { istVegetarisch } from '../logik/filter';
 import { zeileAnzeigen } from '../logik/menge';
@@ -21,21 +23,27 @@ export function ansichtDetail(): Ansicht {
   const el = h('section', { class: 'seite detail' });
   let aktuelleId = '';
 
+  function quelleZeigen(ziel: HTMLElement, seite: string, l: Lizenz | null, via: string) {
+    ziel.append('Bild: ',
+      h('a', { href: seite, target: '_blank', rel: 'noopener' }, l?.urheber || 'Wikimedia Commons'),
+      l?.lizenz ? ', ' : '',
+      l?.lizenz ? (l.lizenzUrl ? h('a', { href: l.lizenzUrl, target: '_blank', rel: 'noopener' }, l.lizenz) : l.lizenz) : '',
+      ` · via ${via}`);
+  }
+
   async function bildquelle(r: Rezept, ziel: HTMLElement) {
     leeren(ziel);
     if (await fotoUrl(r.id)) {
       ziel.append('Eigenes Foto');
       return;
     }
+    // Kuratiertes Commons-Bild: Angaben liegen im Katalog, keine Abfrage nötig.
+    const k = BILD_KATALOG[r.id];
+    if (k) return quelleZeigen(ziel, commonsSeite(k.datei), k, 'Wikimedia Commons');
     if (!r.wiki) return;
     const b = await wikiBild(r.wiki);
     if (!b) return;
-    const l = await lizenz(b.datei);
-    ziel.append('Bild: ',
-      h('a', { href: dateiSeite(b.datei), target: '_blank', rel: 'noopener' }, l?.urheber || 'Wikimedia Commons'),
-      l?.lizenz ? ', ' : '',
-      l?.lizenz ? (l.lizenzUrl ? h('a', { href: l.lizenzUrl, target: '_blank', rel: 'noopener' }, l.lizenz) : l.lizenz) : '',
-      ' · via Wikipedia');
+    quelleZeigen(ziel, dateiSeite(b.datei), await lizenz(b.datei), 'Wikipedia');
   }
 
   function fotoMenue(r: Rezept, neuZeichnen: () => void) {
@@ -101,6 +109,7 @@ export function ansichtDetail(): Ansicht {
       h('span', { class: 'pille' }, `${k.emoji} ${k.name}`),
       h('span', { class: 'pille' }, GAENGE[r.gang]),
       istVegetarisch(r) ? h('span', { class: 'pille gruen' }, '🌿 Vegetarisch') : null,
+      istGemeinsam(r.id) ? h('span', { class: 'pille gemeinsam' }, '💞 Gemeinsam') : null,
       ...r.saison.map((s) => h('span', { class: 'pille' }, SAISONS[s])));
 
     const titel = h('h1', { class: 'detail-titel' }, r.titel);

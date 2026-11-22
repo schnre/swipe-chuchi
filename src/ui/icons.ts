@@ -32,6 +32,8 @@ const P: Record<string, string> = {
   pfeilHoch: '<path d="M12 20V5M6 11l6-6 6 6"/>',
   ellipse: '<circle cx="5.5" cy="12" r="1.4" fill="currentColor"/><circle cx="12" cy="12" r="1.4" fill="currentColor"/><circle cx="18.5" cy="12" r="1.4" fill="currentColor"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6"/><circle cx="12" cy="7.6" r="1" fill="currentColor"/>',
+  karten: '<path d="M17.5 5.6 19.8 6a2 2 0 0 1 1.6 2.3l-2 11.3a2 2 0 0 1-2.3 1.6l-1.6-.3"/><rect x="3" y="3" width="13" height="18" rx="2.5"/><path d="M9.5 15.5s-3-1.8-3-3.9a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 2.1-3 3.9-3 3.9z"/>',
+  rueckgaengig: '<path d="M8.5 13.5 4 9l4.5-4.5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H10"/>',
 };
 
 export type IconName = keyof typeof P;

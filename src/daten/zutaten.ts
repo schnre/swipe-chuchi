@@ -2,6 +2,8 @@
 // b: 1 = gehört standardmässig zum Grundvorrat (zählt bei «Zu Hause» als vorhanden)
 // f: 1 = Fleisch oder Fisch (Rezept ist dann nicht vegetarisch)
 import type { Kategorie, Zutat } from '../typen';
+import { ZUTATEN_CH } from './zutaten-ch';
+import { ZUTATEN_IT } from './zutaten-it';
 
 export const KATEGORIEN: Record<Kategorie, { name: string; emoji: string; reihenfolge: number }> = {
   gemuese: { name: 'Gemüse', emoji: '🥕', reihenfolge: 1 },
@@ -258,6 +260,8 @@ export const ZUTATEN: Record<string, Zutat> = {
   kirsch: { n: 'Kirsch', k: 'getraenke' },
   marsala: { n: 'Marsala (oder Amaretto)', k: 'getraenke' },
   wasser: { n: 'Wasser', k: 'vorrat', b: 1 },
+  ...ZUTATEN_CH,
+  ...ZUTATEN_IT,
 };
 
 export function zutatName(id: string): string {

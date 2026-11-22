@@ -18,14 +18,32 @@ GitHub Pages, installierbare PWA, Daten im localStorage. Design nach den Apple H
 - **Einkauf:** nach Abteilungen gruppiert, gleiche Zutaten zusammengefasst (g/kg, dl/l), eigene Artikel,
   teilen (z. B. per WhatsApp), Rückgängig.
 - **Meine:** Favoriten, zuletzt angesehen, eigene Rezepte erfassen/kopieren, Darstellung, Export/Import.
+- **Haushalt (optional):** Zwei Personen mit eigenem Login teilen Vorrat, Wochenplan, Einkaufsliste,
+  eigene Rezepte, Notizen und Fotos live über Supabase. Funktioniert weiter offline (lokal zuerst,
+  Abgleich pro Eintrag). Einrichtung: [`supabase/README.md`](supabase/README.md). Ohne Einrichtung
+  läuft alles wie bisher nur auf dem Gerät.
 
 ## Bilder und Rezepte
 
 - Die Rezepte sind eigene Texte im klassischen Stil; Betty-Bossi- und Tiptopf-Rezepte sind urheberrechtlich
   geschützt und deshalb nicht enthalten. Pro Rezept gibt es einen Link zur Suche bei bettybossi.ch.
-- Fotos werden zur Laufzeit aus der deutschsprachigen Wikipedia geladen (nur freie Lizenzen, Feld `wiki`
-  im Rezept). Urheber und Lizenz stehen unter dem Bild. Ohne Bild oder offline erscheint eine Illustration.
-  Eigene Fotos werden in IndexedDB gespeichert.
+- Bilder, in dieser Reihenfolge:
+  1. **Eigenes Foto** (IndexedDB, bei Haushalt-Sync auch geteilt).
+  2. **Kuratiertes Foto von Wikimedia Commons** aus `src/daten/bild-katalog.ts` – pro Rezept von Hand
+     ausgewählt, damit wirklich das Gericht zu sehen ist. Nur freie Lizenzen (CC0, Public Domain,
+     CC BY, CC BY-SA); NC/ND, «Fair Use» und unklare Lizenzen sind ausgeschlossen. Urheber, Lizenz und
+     Link zur Commons-Dateiseite stehen in der Detailansicht unter dem Bild (ohne Abfrage zur Laufzeit).
+  3. **Wikipedia-Artikelbild** zur Laufzeit (Feld `wiki` im Rezept, nur freie Lizenzen) – Rückfall z. B.
+     für eigene Rezepte.
+  4. Sonst oder offline ohne zwischengespeichertes Bild: eine Illustration.
+
+  Der Service Worker speichert gesehene Bilder von `upload.wikimedia.org` (mit Obergrenze), damit sie
+  auch offline erscheinen.
+- Katalog neu erzeugen: Auswahl (Rezept-ID → Commons-Dateiname) in `scripts/bilder-suchen.mjs` pflegen,
+  dann `node scripts/bilder-suchen.mjs` ausführen. Das Skript holt Vorschau-URL, Urheber und Lizenz
+  über die Commons-API, lässt unfreie Lizenzen weg und meldet sie als Fehler. Kandidaten suchen:
+  `node scripts/bilder-suchen.mjs --suchen "capuns" "pizokel"`. `npm run validate` warnt bei Rezepten
+  ohne Katalogbild.
 
 ## Entwicklung
 
@@ -39,9 +57,14 @@ npm run build      # validieren, Typen prüfen, bauen → dist/
 
 Rezepte liegen in `src/daten/rezepte-*.ts`, Zutaten in `src/daten/zutaten.ts`.
 
+Synchronisierung: `src/daten/haushalt.ts` (Status, lädt den Rest nach), `src/daten/sync.ts`
+(Supabase, Realtime, Warteschlange), `src/daten/mischen.ts` (reine Mischlogik, getestet),
+`src/daten/swipes.ts` (Swipes und gemeinsame Rezepte). Für die lokale Entwicklung mit Sync
+`.env.example` nach `.env.local` kopieren.
+
 ## Veröffentlichen (GitHub Pages)
 
-1. Repo `schnre/chuchi` anlegen und diesen Ordner pushen (Branch `main`).
+1. Repo `schnre/swipe-chuchi` anlegen und diesen Ordner pushen (Branch `main`).
 2. Unter *Settings → Pages* als Quelle **GitHub Actions** wählen.
 3. Jeder Push auf `main` läuft durch *Validate* und wird danach von *Deploy* veröffentlicht:
-   `https://schnre.github.io/chuchi/`
+   `https://schnre.github.io/swipe-chuchi/`

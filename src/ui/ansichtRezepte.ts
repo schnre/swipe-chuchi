@@ -1,4 +1,5 @@
 // Rezepte: Suche, Schnellfilter, Filterblatt und Kartenraster.
+import { gemeinsameRezepte, swipesBeobachten } from '../daten/swipes';
 import { ANLAESSE, GAENGE, HAUPTZUTATEN, KUECHEN, SAISONS, SCHWIERIGKEITEN, ZEITEN } from '../daten/texte';
 import { alleRezepte, beobachten, favoriten } from '../daten/zustand';
 import { aktuelleSaison, anzahlAktiv, filtern, leererFilter, type Filter } from '../logik/filter';
@@ -24,6 +25,10 @@ export function ansichtRezepte(): Ansicht {
   let f = filterLaden();
   const filterKnopf = h('button', { class: 'nav-icon', 'aria-label': 'Filter', onClick: () => filterBlatt() });
   const s = seite('Rezepte', { rechts: [filterKnopf] });
+  // Einstieg ins Swipen neben dem grossen Titel
+  const titelblock = s.el.querySelector('.titelblock');
+  titelblock?.classList.add('mit-aktion');
+  titelblock?.append(h('a', { class: 'swipe-einstieg', href: '#/swipe' }, icon('karten'), h('span', {}, 'Swipen')));
 
   const suche = suchfeld('Gericht oder Zutat suchen', f.suche, (q) => { f.suche = q; aktualisieren(); });
   const kuechenLeiste = h('div', { class: 'leiste-kueche' });
@@ -57,9 +62,10 @@ export function ansichtRezepte(): Ansicht {
     return liste.includes(wert) ? liste.filter((x) => x !== wert) : [...liste, wert];
   }
 
-  function schnellChips() {
+  function schnellChips(gemeinsam: Set<string>) {
     leeren(chips);
     const saison = aktuelleSaison();
+    if (gemeinsam.size) chips.append(chip(`💞 Gemeinsam · ${gemeinsam.size}`, f.nurGemeinsam, () => { f.nurGemeinsam = !f.nurGemeinsam; }));
     chips.append(
       chip('⏱ Schnell', f.maxZeit === 30, () => { f.maxZeit = f.maxZeit === 30 ? null : 30; }),
       chip('Einfach', f.schwierigkeit.length === 1 && f.schwierigkeit[0] === 1, () => { f.schwierigkeit = f.schwierigkeit[0] === 1 && f.schwierigkeit.length === 1 ? [] : [1]; }),
@@ -104,11 +110,13 @@ export function ansichtRezepte(): Ansicht {
   }
 
   function aktualisieren() {
+    const gemeinsam = new Set(gemeinsameRezepte());
+    if (!gemeinsam.size) f.nurGemeinsam = false;
     speichern();
     const fav = favoriten();
-    const liste = filtern(alleRezepte(), f, fav);
+    const liste = filtern(alleRezepte(), f, fav, gemeinsam);
     kuechen();
-    schnellChips();
+    schnellChips(gemeinsam);
     zufallsKarte(liste);
     const n = anzahlAktiv(f) - (f.kueche.length === 1 ? 1 : 0);
     filterKnopf.replaceChildren(icon('regler'), n > 0 ? h('span', { class: 'badge' }, String(n)) : '');
@@ -139,7 +147,8 @@ export function ansichtRezepte(): Ansicht {
     const inhalt = h('div', { class: 'filter-blatt' });
     const neuZeichnen = () => {
       leeren(inhalt);
-      const liste = filtern(alleRezepte(), f, favoriten());
+      const gemeinsam = new Set(gemeinsameRezepte());
+      const liste = filtern(alleRezepte(), f, favoriten(), gemeinsam);
       zaehler.textContent = `${liste.length} Treffer`;
       const chipGruppe = <T extends string | number>(titel: string, werte: Record<string, string>, aktiv: T[], setzen: (w: T[]) => void, umwandeln: (k: string) => T) =>
         h('div', { class: 'filter-gruppe' }, h('h3', { class: 'gruppe-titel' }, titel),
@@ -164,7 +173,9 @@ export function ansichtRezepte(): Ansicht {
           h('label', { class: 'zeile' }, h('span', { class: 'zeile-text' }, 'Nur vegetarisch'),
             schalter(f.vegetarisch, (an) => { f.vegetarisch = an; neuZeichnen(); aktualisieren(); }, 'Nur vegetarisch')),
           h('label', { class: 'zeile' }, h('span', { class: 'zeile-text' }, 'Nur Favoriten'),
-            schalter(f.nurFavoriten, (an) => { f.nurFavoriten = an; neuZeichnen(); aktualisieren(); }, 'Nur Favoriten'))),
+            schalter(f.nurFavoriten, (an) => { f.nurFavoriten = an; neuZeichnen(); aktualisieren(); }, 'Nur Favoriten')),
+          gemeinsam.size ? h('label', { class: 'zeile' }, h('span', { class: 'zeile-text' }, 'Nur gemeinsame Rezepte'),
+            schalter(f.nurGemeinsam, (an) => { f.nurGemeinsam = an; neuZeichnen(); aktualisieren(); }, 'Nur gemeinsame Rezepte')) : null),
       );
     };
     neuZeichnen();
@@ -178,6 +189,11 @@ export function ansichtRezepte(): Ansicht {
 
   aktualisieren();
   beobachten(() => { if (s.el.isConnected) aktualisieren(); });
+  let matchesVeraltet = false;
+  swipesBeobachten(() => {
+    if (s.el.isConnected) aktualisieren();
+    else matchesVeraltet = true;
+  });
 
   return {
     el: s.el,
@@ -186,6 +202,14 @@ export function ansichtRezepte(): Ansicht {
       const k = params.get('kueche');
       if (k && k in KUECHEN) {
         f = { ...f, kueche: [k as Kueche] };
+        matchesVeraltet = true;
+      }
+      if (params.get('gemeinsam') === '1' && gemeinsameRezepte().length) {
+        f = { ...f, nurGemeinsam: true };
+        matchesVeraltet = true;
+      }
+      if (matchesVeraltet) {
+        matchesVeraltet = false;
         aktualisieren();
       }
     },

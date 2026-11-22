@@ -1,5 +1,6 @@
-// Prüft die Rezeptdaten: eindeutige IDs, bekannte Zutaten, Pflichtfelder.
+// Prüft die Rezeptdaten: eindeutige IDs, bekannte Zutaten, Pflichtfelder, Bildkatalog.
 declare const process: { exit(code: number): never };
+import { BILD_KATALOG } from '../src/daten/bild-katalog';
 import { REZEPTE } from '../src/daten/rezepte';
 import { ZUTATEN } from '../src/daten/zutaten';
 
@@ -17,6 +18,13 @@ for (const r of REZEPTE) {
 for (const [id, z] of Object.entries(ZUTATEN)) {
   if (z.v && !ZUTATEN[z.v]) fehler.push(`Zutat ${id}: Variante von unbekannter Zutat ${z.v}`);
 }
+// Bildkatalog: Schlüssel müssen existierende Rezepte sein; fehlende Bilder sind nur eine Warnung.
+for (const [id, b] of Object.entries(BILD_KATALOG)) {
+  if (!ids.has(id)) fehler.push(`Bildkatalog: unbekannte Rezept-ID «${id}»`);
+  if (!b.src.startsWith('https://upload.wikimedia.org/') || !b.datei || !b.lizenz) fehler.push(`Bildkatalog ${id}: unvollständig`);
+}
+const ohneBild = REZEPTE.filter((r) => !BILD_KATALOG[r.id]).map((r) => r.id);
+if (ohneBild.length) console.warn(`⚠ ${ohneBild.length} Rezepte ohne Katalogbild (Illustration/Wikipedia): ${ohneBild.join(', ')}`);
 const proKueche: Record<string, number> = {};
 for (const r of REZEPTE) proKueche[r.kueche] = (proKueche[r.kueche] ?? 0) + 1;
 if (fehler.length) {

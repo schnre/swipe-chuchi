@@ -2,6 +2,7 @@
 // - Seiten: zuerst Netzwerk (Updates kommen sofort an), sonst Cache.
 // - App-Dateien haben Hash-Namen von Vite und ändern sich nie: zuerst Cache.
 // - Wikipedia-Bilder: Cache mit Obergrenze, damit gesehene Rezepte offline ein Bild haben.
+// - Supabase (Daten, Realtime, Anmeldung, Fotos): nie cachen, immer direkt ans Netz.
 const CACHE = 'chuchi-v1';
 const BILDER = 'chuchi-bilder-v1';
 const MAX_BILDER = 300;
@@ -47,6 +48,7 @@ self.addEventListener('fetch', (event) => {
   const req = event.request;
   if (req.method !== 'GET') return;
   const url = new URL(req.url);
+  if (/\.supabase\.(co|in)$/.test(url.hostname)) return;
   if (url.hostname === 'upload.wikimedia.org') return event.respondWith(cacheZuerst(req, BILDER));
   if (url.origin !== self.location.origin) return;
   if (req.mode === 'navigate') return event.respondWith(netzZuerst(req));

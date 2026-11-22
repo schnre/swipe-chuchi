@@ -1,7 +1,9 @@
-// Rezeptbild (eigenes Foto → Wikipedia → Illustration) und Rezeptkarten.
+// Rezeptbild (eigenes Foto → Commons-Katalog → Wikipedia → Illustration) und Rezeptkarten.
+import { BILD_KATALOG } from '../daten/bild-katalog';
 import { bekanntesBild, wikiBild } from '../daten/bilder';
 import { fotoBekannt, fotoUrl } from '../daten/fotos';
 import { KUECHEN, SCHWIERIGKEITEN, zeitText } from '../daten/texte';
+import { istGemeinsam } from '../daten/swipes';
 import { favoriten, favoritUmschalten } from '../daten/zustand';
 import type { Rezept } from '../typen';
 import { h, type Kind } from './dom';
@@ -29,14 +31,17 @@ function zeigen(el: HTMLElement, src: string, alt: string) {
 export function bildLaden(el: HTMLElement, r: Rezept, gross = false) {
   const eigenes = fotoBekannt(r.id);
   if (eigenes) return zeigen(el, eigenes, r.titel);
-  const groesse = (src: string) => (gross ? src : src.replace(/\/(\d+)px-/, '/480px-'));
-  const sofort = r.wiki ? bekanntesBild(r.wiki) : null;
-  if (sofort && eigenes === undefined) zeigen(el, groesse(sofort.src), r.titel);
+  // Kleine Karten laden eine kleinere Vorschau. Wikimedia liefert nur Standardbreiten
+  // (z. B. 330, 500, 960 px), andere Breiten werden mit HTTP 400 abgelehnt.
+  const groesse = (src: string) => (gross ? src : src.replace(/\/(\d+)px-/, '/500px-'));
+  // Reihenfolge: eigenes Foto → kuratiertes Commons-Bild (ohne Abfrage) → Wikipedia-Artikelbild.
+  const sofort = BILD_KATALOG[r.id] ?? (r.wiki ? bekanntesBild(r.wiki) : null);
+  if (sofort) zeigen(el, groesse(sofort.src), r.titel);
+  else if (eigenes === null) el.querySelector('img')?.remove();
   void (async () => {
     const foto = await fotoUrl(r.id);
     if (foto) return zeigen(el, foto, r.titel);
-    if (eigenes === null) el.querySelector('img')?.remove();
-    if (!r.wiki) return;
+    if (sofort || !r.wiki) return;
     const b = await wikiBild(r.wiki);
     if (b) zeigen(el, groesse(b.src), r.titel);
   })();
@@ -68,7 +73,8 @@ export function herzKnopf(r: Rezept, klasse = 'herz-knopf'): HTMLElement {
 export function rezeptKarte(r: Rezept, zusatz?: Kind): HTMLElement {
   return h('a', { class: 'karte', href: `#/rezept/${r.id}` },
     h('div', { class: 'karte-bild' }, rezeptBild(r), herzKnopf(r),
-      h('span', { class: 'karte-flagge', title: KUECHEN[r.kueche].name }, KUECHEN[r.kueche].emoji)),
+      h('span', { class: 'karte-flagge', title: KUECHEN[r.kueche].name }, KUECHEN[r.kueche].emoji),
+      istGemeinsam(r.id) ? h('span', { class: 'karte-gemeinsam', title: 'Gemeinsames Rezept' }, '💞') : null),
     h('div', { class: 'karte-text' },
       h('h3', { class: 'karte-titel' }, r.titel),
       h('p', { class: 'karte-meta' }, metaText(r)),

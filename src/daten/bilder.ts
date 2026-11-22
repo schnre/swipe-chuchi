@@ -1,5 +1,6 @@
-// Rezeptbilder: eigene Fotos (IndexedDB) oder frei lizenzierte Bilder aus der deutschsprachigen
-// Wikipedia. Die de.wikipedia verwendet nur frei lizenzierte Bilder (kein «Fair Use»).
+// Rezeptbilder: eigene Fotos (IndexedDB), kuratierte Commons-Bilder (bild-katalog.ts) oder – als
+// Rückfall, z. B. für eigene Rezepte – frei lizenzierte Bilder aus der deutschsprachigen Wikipedia.
+// Die de.wikipedia verwendet nur frei lizenzierte Bilder (kein «Fair Use»).
 // Abgefragt wird zur Laufzeit im Browser (CORS via origin=*), das Ergebnis wird im localStorage
 // zwischengespeichert. Ohne Netz oder ohne Bild zeigt die App eine Illustration.
 
@@ -145,6 +146,11 @@ export function lizenz(datei: string): Promise<Lizenz | null> {
     lizenzCache.set(datei, p);
   }
   return p;
+}
+
+/** Beschreibungsseite einer Datei auf Wikimedia Commons (Urheber, Lizenz). */
+export function commonsSeite(datei: string): string {
+  return `https://commons.wikimedia.org/wiki/File:${encodeURIComponent(datei.replace(/ /g, '_'))}`;
 }
 
 export function dateiSeite(datei: string): string {

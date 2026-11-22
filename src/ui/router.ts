@@ -1,4 +1,4 @@
-// Hash-Router: #/rezepte, #/rezept/<id>, #/zuhause, #/woche, #/einkauf, #/meine, #/neu, #/bearbeiten/<id>
+// Hash-Router: #/rezepte, #/rezept/<id>, #/swipe, #/zuhause, #/woche, #/einkauf, #/meine, #/neu, #/bearbeiten/<id>
 
 export interface Ansicht {
   el: HTMLElement;

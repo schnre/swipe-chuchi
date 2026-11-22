@@ -13,19 +13,20 @@ export interface Filter {
   saison: Saison[];
   vegetarisch: boolean;
   nurFavoriten: boolean;
+  nurGemeinsam: boolean; // nur gemeinsame Rezepte (Matches im Haushalt)
   sortierung: 'empfohlen' | 'zeit' | 'az';
 }
 
 export function leererFilter(): Filter {
   return {
     suche: '', kueche: [], gang: [], maxZeit: null, schwierigkeit: [], anlass: [], hauptzutat: [], saison: [],
-    vegetarisch: false, nurFavoriten: false, sortierung: 'empfohlen',
+    vegetarisch: false, nurFavoriten: false, nurGemeinsam: false, sortierung: 'empfohlen',
   };
 }
 
 export function anzahlAktiv(f: Filter): number {
   return f.kueche.length + f.gang.length + (f.maxZeit ? 1 : 0) + f.schwierigkeit.length + f.anlass.length +
-    f.hauptzutat.length + f.saison.length + (f.vegetarisch ? 1 : 0) + (f.nurFavoriten ? 1 : 0);
+    f.hauptzutat.length + f.saison.length + (f.vegetarisch ? 1 : 0) + (f.nurFavoriten ? 1 : 0) + (f.nurGemeinsam ? 1 : 0);
 }
 
 export function istVegetarisch(r: Rezept): boolean {
@@ -42,7 +43,7 @@ function suchtext(r: Rezept): string {
 
 const cache = new WeakMap<Rezept, string>();
 
-export function passt(r: Rezept, f: Filter, favoriten: Set<string>): boolean {
+export function passt(r: Rezept, f: Filter, favoriten: Set<string>, gemeinsam?: Set<string>): boolean {
   if (f.kueche.length && !f.kueche.includes(r.kueche)) return false;
   if (f.gang.length && !f.gang.includes(r.gang)) return false;
   if (f.maxZeit && r.zeit > f.maxZeit) return false;
@@ -52,6 +53,7 @@ export function passt(r: Rezept, f: Filter, favoriten: Set<string>): boolean {
   if (f.saison.length && r.saison.length && !f.saison.some((s) => r.saison.includes(s))) return false;
   if (f.vegetarisch && !istVegetarisch(r)) return false;
   if (f.nurFavoriten && !favoriten.has(r.id)) return false;
+  if (f.nurGemeinsam && !gemeinsam?.has(r.id)) return false;
   const q = normal(f.suche.trim());
   if (q) {
     let t = cache.get(r);
@@ -73,8 +75,8 @@ export function aktuelleSaison(d = new Date()): Saison {
   return 'winter';
 }
 
-export function filtern(rezepte: Rezept[], f: Filter, favoriten: Set<string>): Rezept[] {
-  const liste = rezepte.filter((r) => passt(r, f, favoriten));
+export function filtern(rezepte: Rezept[], f: Filter, favoriten: Set<string>, gemeinsam?: Set<string>): Rezept[] {
+  const liste = rezepte.filter((r) => passt(r, f, favoriten, gemeinsam));
   if (f.sortierung === 'az') return liste.sort((a, b) => a.titel.localeCompare(b.titel, 'de-CH'));
   if (f.sortierung === 'zeit') return liste.sort((a, b) => a.zeit - b.zeit);
   // Empfohlen: Saisonales und Favoriten zuerst, Hauptgänge vor Beilagen, sonst stabil.
