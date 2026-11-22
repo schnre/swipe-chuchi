@@ -1,0 +1,258 @@
+// Italienische Küche: Klassiker von Pasta bis Tiramisù.
+import { gruppe, rezept, z } from './hilfen';
+
+export const ITALIEN = [
+  rezept({
+    id: 'bolognese', titel: 'Spaghetti bolognese', untertitel: 'mit langsam geschmortem Ragù',
+    kueche: 'italien', gang: 'hauptgang', zeit: 120, aktiv: 25, schwierigkeit: 1,
+    anlaesse: ['alltag', 'kinder'], saison: [], hauptzutat: 'teigwaren', wiki: 'Ragù alla bolognese', emoji: '🍝',
+    zutaten: [
+      z(500, 'g', 'hackfleisch_gemischt'), z(1, '', 'zwiebel'), z(1, '', 'rueebli'), z(1, '', 'stangensellerie'), z(2, 'EL', 'olivenoel'),
+      z(2, 'EL', 'tomatenpuree'), z(1.5, 'dl', 'rotwein'), z(800, 'g', 'pelati'), z(1, 'dl', 'milch'), z(1, '', 'lorbeer'),
+      z(400, 'g', 'spaghetti', 'oder Tagliatelle'), z(60, 'g', 'parmesan', 'gerieben'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Zwiebel, Rüebli und Sellerie sehr fein würfeln und im Olivenöl ca. 8 Minuten weich dünsten.',
+      'Hackfleisch dazugeben und bei starker Hitze krümelig anbraten. Tomatenpüree kurz mitrösten.',
+      'Mit Rotwein ablöschen und einkochen. Tomaten, Milch und Lorbeer dazugeben, würzen.',
+      'Zugedeckt bei kleinster Hitze mindestens 1½ Stunden schmoren, ab und zu rühren und bei Bedarf etwas Wasser beifügen.',
+      'Pasta al dente kochen, mit der Sauce mischen und mit Parmesan servieren.',
+    ],
+    tipp: 'Doppelte Menge kochen und portionenweise einfrieren – ideal für Lasagne.',
+  }),
+  rezept({
+    id: 'carbonara', titel: 'Spaghetti carbonara', untertitel: 'ohne Rahm, wie in Rom',
+    kueche: 'italien', gang: 'hauptgang', zeit: 20, aktiv: 20, schwierigkeit: 2,
+    anlaesse: ['schnell', 'alltag'], saison: [], hauptzutat: 'teigwaren', wiki: 'Spaghetti carbonara', emoji: '🍝',
+    zutaten: [
+      z(400, 'g', 'spaghetti'), z(150, 'g', 'pancetta', 'in Streifen'), z(4, '', 'eier', 'nur das Eigelb, plus 1 ganzes Ei'),
+      z(80, 'g', 'pecorino', 'fein gerieben, oder Parmesan'), z(null, '', 'pfeffer', 'frisch gemahlen, reichlich'), z(null, '', 'salz'),
+    ],
+    schritte: [
+      'Spaghetti in reichlich Salzwasser al dente kochen.',
+      'Pancetta in einer grossen Pfanne ohne Fett knusprig braten. Pfanne vom Herd nehmen.',
+      'Eigelbe und Ei mit dem Käse und reichlich Pfeffer verrühren.',
+      'Spaghetti tropfnass in die Pfanne geben und mischen. Ca. 1 dl Kochwasser zur Eimasse rühren.',
+      'Eimasse über die Pasta giessen und rasch mischen, bis eine cremige Sauce entsteht – die Eier dürfen nicht stocken. Sofort servieren.',
+    ],
+  }),
+  rezept({
+    id: 'lasagne', titel: 'Lasagne al forno', untertitel: 'mit Ragù und Béchamel',
+    kueche: 'italien', gang: 'hauptgang', zeit: 150, aktiv: 45, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'kinder', 'festlich'], saison: [], hauptzutat: 'teigwaren', wiki: 'Lasagne', emoji: '🍝',
+    portionen: 6,
+    zutaten: [
+      gruppe('Ragù', z(600, 'g', 'hackfleisch_gemischt'), z(1, '', 'zwiebel'), z(1, '', 'rueebli'), z(1, '', 'stangensellerie'),
+        z(2, 'EL', 'olivenoel'), z(2, 'EL', 'tomatenpuree'), z(1, 'dl', 'rotwein'), z(800, 'g', 'pelati'), z(null, '', 'salz'), z(null, '', 'pfeffer')),
+      gruppe('Béchamel', z(60, 'g', 'butter'), z(60, 'g', 'mehl'), z(8, 'dl', 'milch'), z(null, '', 'muskat')),
+      z(250, 'g', 'lasagne'), z(100, 'g', 'parmesan', 'gerieben'),
+    ],
+    schritte: [
+      'Ragù wie bei der Bolognese zubereiten und mindestens 1 Stunde schmoren.',
+      'Für die Béchamel Butter schmelzen, Mehl darin kurz dünsten. Milch unter Rühren dazugiessen und 10 Minuten köcheln. Mit Salz und Muskat würzen.',
+      'Ofen auf 200 °C vorheizen. In einer gefetteten Form abwechselnd Béchamel, Lasagneblätter, Ragù und Parmesan einschichten. Mit Béchamel und Parmesan abschliessen.',
+      'In der Ofenmitte ca. 40 Minuten goldbraun backen. Vor dem Schneiden 10 Minuten ruhen lassen.',
+    ],
+  }),
+  rezept({
+    id: 'risotto-funghi', titel: 'Risotto ai funghi', untertitel: 'mit Steinpilzen und Champignons',
+    kueche: 'italien', gang: 'hauptgang', zeit: 40, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'alltag'], saison: ['herbst'], hauptzutat: 'reis', wiki: 'Risotto', emoji: '🍄',
+    zutaten: [
+      z(20, 'g', 'steinpilze'), z(250, 'g', 'champignons'), z(1, '', 'zwiebel', 'fein gehackt'),
+      z(2, 'EL', 'olivenoel'), z(300, 'g', 'risottoreis'), z(1, 'dl', 'weisswein'), z(1, 'l', 'bouillon', 'heiss'), z(40, 'g', 'butter'),
+      z(80, 'g', 'parmesan', 'gerieben'), z(null, '', 'petersilie'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Steinpilze 20 Minuten in 2 dl warmem Wasser einweichen. Ausdrücken, hacken und das Einweichwasser durch ein Sieb zur Bouillon giessen.',
+      'Champignons in Scheiben schneiden und in 1 EL Olivenöl kräftig anbraten. Beiseitestellen.',
+      'Zwiebel im restlichen Öl andämpfen, Reis dazugeben und glasig dünsten. Mit Wein ablöschen und einkochen.',
+      'Steinpilze dazugeben. Nach und nach heisse Bouillon angiessen und unter Rühren ca. 18 Minuten köcheln.',
+      'Champignons, Butter und Parmesan unterrühren, 2 Minuten zugedeckt ruhen lassen. Mit Petersilie servieren.',
+    ],
+  }),
+  rezept({
+    id: 'pizza-margherita', titel: 'Pizza Margherita', untertitel: 'mit selbst gemachtem Teig',
+    kueche: 'italien', gang: 'hauptgang', zeit: 150, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['kinder', 'gaeste'], saison: [], hauptzutat: 'getreide', wiki: 'Pizza Margherita', emoji: '🍕',
+    portionen: 4,
+    zutaten: [
+      gruppe('Teig', z(500, 'g', 'mehl', 'Pizzamehl oder Weissmehl'), z(10, 'g', 'hefe'), z(3, 'dl', 'wasser', 'lauwarm'), z(1.5, 'TL', 'salz'), z(2, 'EL', 'olivenoel')),
+      gruppe('Belag', z(400, 'g', 'passata'), z(1, 'TL', 'oregano'), z(2, '', 'mozzarella', 'à 150 g'), z(1, 'Bund', 'basilikum'), z(2, 'EL', 'olivenoel')),
+    ],
+    schritte: [
+      'Hefe im Wasser auflösen. Mit Mehl, Salz und Öl zu einem weichen, glatten Teig kneten (ca. 10 Minuten). Zugedeckt ca. 1½ Stunden aufs Doppelte aufgehen lassen.',
+      'Ofen mit Blech auf höchster Stufe (250 °C oder mehr) vorheizen.',
+      'Teig in 4 Portionen teilen und von Hand dünn ausziehen. Auf Backpapier legen.',
+      'Passata mit Salz und Oregano würzen und dünn auf dem Teig verstreichen. Mozzarella zerzupfen und verteilen.',
+      'Pizzen auf dem heissen Blech ca. 8–10 Minuten backen. Mit Basilikum und einem Faden Olivenöl servieren.',
+    ],
+    tipp: 'Teig am Vortag zubereiten und im Kühlschrank langsam gehen lassen – er wird aromatischer und luftiger.',
+  }),
+  rezept({
+    id: 'saltimbocca', titel: 'Saltimbocca alla romana', untertitel: 'Kalbsschnitzel mit Rohschinken und Salbei',
+    kueche: 'italien', gang: 'hauptgang', zeit: 20, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['gaeste', 'schnell'], saison: [], hauptzutat: 'kalb', wiki: 'Saltimbocca', emoji: '🌿',
+    zutaten: [
+      z(8, '', 'kalbsschnitzel', 'à ca. 60 g'), z(8, 'Scheibe', 'rohschinken'), z(8, 'Blatt', 'salbei'), z(2, 'EL', 'mehl'),
+      z(2, 'EL', 'butter'), z(1, 'dl', 'weisswein'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Schnitzel flach klopfen, pfeffern. Mit je 1 Scheibe Rohschinken und 1 Salbeiblatt belegen und mit einem Zahnstocher fixieren.',
+      'Unterseite leicht mit Mehl bestäuben.',
+      'Butter erhitzen und die Saltimbocca zuerst auf der Schinkenseite 1 Minute, dann auf der anderen Seite 1–2 Minuten braten. Herausnehmen.',
+      'Bratsatz mit Weisswein ablöschen und kurz einkochen. Sauce über das Fleisch giessen.',
+    ],
+    tipp: 'Kein Salz nötig – der Rohschinken bringt genug. Dazu passen Risotto oder Ofenkartoffeln.',
+  }),
+  rezept({
+    id: 'ossobuco', titel: 'Ossobuco alla milanese', untertitel: 'mit Gremolata',
+    kueche: 'italien', gang: 'hauptgang', zeit: 150, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['festlich', 'gaeste'], saison: ['herbst', 'winter'], hauptzutat: 'kalb', wiki: 'Ossobuco', emoji: '🍖',
+    zutaten: [
+      z(4, '', 'kalbshaxe', 'Scheiben à ca. 250 g'), z(2, 'EL', 'mehl'), z(2, 'EL', 'olivenoel'), z(1, '', 'zwiebel'), z(1, '', 'rueebli'),
+      z(1, '', 'stangensellerie'), z(2, 'dl', 'weisswein'), z(400, 'g', 'pelati'), z(3, 'dl', 'fleischbouillon'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+      gruppe('Gremolata', z(1, '', 'zitrone', 'abgeriebene Schale'), z(1, 'Zehe', 'knoblauch', 'fein gehackt'), z(1, 'Bund', 'petersilie', 'fein gehackt')),
+    ],
+    schritte: [
+      'Haut am Rand der Haxen einschneiden, damit sie sich nicht wölben. Würzen und im Mehl wenden.',
+      'In einem Schmortopf im Olivenöl auf beiden Seiten kräftig anbraten und herausnehmen.',
+      'Gemüse fein würfeln und im Bratfett andämpfen. Mit Weisswein ablöschen und einkochen.',
+      'Tomaten und Bouillon dazugeben, Fleisch hineinlegen. Zugedeckt bei kleiner Hitze ca. 2 Stunden schmoren, bis das Fleisch weich ist.',
+      'Zutaten für die Gremolata mischen und vor dem Servieren über das Fleisch streuen. Klassisch mit Safranrisotto.',
+    ],
+  }),
+  rezept({
+    id: 'minestrone', titel: 'Minestrone', untertitel: 'Gemüsesuppe mit Bohnen und Pasta',
+    kueche: 'italien', gang: 'suppe', zeit: 50, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag', 'resten'], saison: ['herbst', 'winter'], hauptzutat: 'gemuese', wiki: 'Minestrone', emoji: '🥣',
+    zutaten: [
+      z(1, '', 'zwiebel'), z(2, '', 'rueebli'), z(1, '', 'stangensellerie'), z(1, '', 'lauch'), z(1, '', 'zucchetti'), z(200, 'g', 'wirz'),
+      z(2, '', 'kartoffeln_fest'), z(2, 'EL', 'olivenoel'), z(400, 'g', 'pelati'), z(1.2, 'l', 'bouillon'), z(1, 'Dose', 'borlotti', 'abgetropft'),
+      z(80, 'g', 'hoernli', 'oder andere kleine Pasta'), z(60, 'g', 'parmesan'), z(null, '', 'basilikum'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Gemüse und Kartoffeln in kleine Würfel, Wirz in Streifen schneiden.',
+      'Zwiebel, Rüebli, Sellerie und Lauch im Olivenöl ca. 5 Minuten andämpfen.',
+      'Restliches Gemüse, Kartoffeln, Tomaten und Bouillon dazugeben. Ca. 25 Minuten köcheln.',
+      'Bohnen und Pasta beifügen und kochen, bis die Pasta al dente ist. Abschmecken.',
+      'Mit Basilikum, Parmesan und einem Faden Olivenöl servieren.',
+    ],
+    tipp: 'Perfekt, um Gemüsereste aus dem Kühlschrank zu verwerten.',
+  }),
+  rezept({
+    id: 'arrabbiata', titel: 'Penne all’arrabbiata', untertitel: 'scharf und schnell',
+    kueche: 'italien', gang: 'hauptgang', zeit: 20, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['schnell', 'alltag'], saison: [], hauptzutat: 'teigwaren', wiki: 'Penne all’arrabbiata', emoji: '🌶️',
+    zutaten: [
+      z(400, 'g', 'penne'), z(3, 'Zehe', 'knoblauch', 'in Scheiben'), z(1, 'TL', 'chiliflocken'), z(3, 'EL', 'olivenoel'),
+      z(800, 'g', 'pelati'), z(null, '', 'petersilie'), z(null, '', 'salz'), z(40, 'g', 'pecorino', 'nach Belieben'),
+    ],
+    schritte: [
+      'Penne in reichlich Salzwasser al dente kochen.',
+      'Knoblauch und Chili im Olivenöl bei mittlerer Hitze anziehen lassen, ohne dass der Knoblauch braun wird.',
+      'Tomaten dazugeben, salzen und ca. 10 Minuten einkochen.',
+      'Penne mit der Sauce mischen, Petersilie darüberstreuen und nach Belieben mit Pecorino servieren.',
+    ],
+  }),
+  rezept({
+    id: 'aglio-olio', titel: 'Spaghetti aglio, olio e peperoncino', untertitel: 'das 15-Minuten-Essen',
+    kueche: 'italien', gang: 'hauptgang', zeit: 15, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['schnell', 'alltag'], saison: [], hauptzutat: 'teigwaren', wiki: 'Spaghetti aglio, olio e peperoncino', emoji: '🧄',
+    zutaten: [
+      z(400, 'g', 'spaghetti'), z(4, 'Zehe', 'knoblauch', 'in feinen Scheiben'), z(1, '', 'chili', 'oder 1 TL Chiliflocken'),
+      z(6, 'EL', 'olivenoel'), z(1, 'Bund', 'petersilie', 'gehackt'), z(null, '', 'salz'), z(null, '', 'parmesan', 'nach Belieben'),
+    ],
+    schritte: [
+      'Spaghetti in reichlich Salzwasser al dente kochen.',
+      'Olivenöl mit Knoblauch und Chili in einer grossen Pfanne langsam erwärmen, bis der Knoblauch hellgolden ist.',
+      'Spaghetti mit einer Kelle Kochwasser in die Pfanne geben und schwenken, bis eine leicht cremige Emulsion entsteht.',
+      'Petersilie untermischen und sofort servieren.',
+    ],
+  }),
+  rezept({
+    id: 'gnocchi-salbei', titel: 'Gnocchi mit Salbeibutter', untertitel: 'hausgemachte Kartoffelgnocchi',
+    kueche: 'italien', gang: 'hauptgang', zeit: 75, aktiv: 45, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'kinder'], saison: [], hauptzutat: 'kartoffeln', wiki: 'Gnocchi', emoji: '🥔',
+    zutaten: [
+      z(1, 'kg', 'kartoffeln_mehlig'), z(250, 'g', 'mehl', 'ca.'), z(1, '', 'eier'), z(1, 'TL', 'salz'), z(null, '', 'muskat'),
+      z(80, 'g', 'butter'), z(1, 'Bund', 'salbei'), z(60, 'g', 'parmesan', 'gerieben'),
+    ],
+    schritte: [
+      'Kartoffeln in der Schale weich kochen, schälen und noch heiss durch die Kartoffelpresse drücken. Ausdampfen lassen.',
+      'Mehl, Ei, Salz und Muskat dazugeben und rasch zu einem weichen Teig verkneten. Nur so viel Mehl wie nötig verwenden.',
+      'Teig zu daumendicken Rollen formen, in 2 cm lange Stücke schneiden und nach Belieben über eine Gabel rollen.',
+      'In siedendem Salzwasser garen. Sobald sie aufsteigen, noch 1 Minute ziehen lassen und mit der Schaumkelle herausheben.',
+      'Butter mit Salbei aufschäumen lassen, bis sie nussig duftet. Gnocchi darin schwenken und mit Parmesan servieren.',
+    ],
+  }),
+  rezept({
+    id: 'parmigiana', titel: 'Parmigiana di melanzane', untertitel: 'Auberginen-Auflauf',
+    kueche: 'italien', gang: 'hauptgang', zeit: 90, aktiv: 40, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'alltag'], saison: ['sommer'], hauptzutat: 'gemuese', wiki: 'Parmigiana di melanzane', emoji: '🍆',
+    zutaten: [
+      z(3, '', 'aubergine'), z(6, 'EL', 'olivenoel'), z(1, '', 'zwiebel', 'gehackt'), z(1, 'Zehe', 'knoblauch'), z(800, 'g', 'passata'),
+      z(1, 'Bund', 'basilikum'), z(2, '', 'mozzarella', 'à 150 g'), z(100, 'g', 'parmesan', 'gerieben'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Auberginen längs in 1 cm dicke Scheiben schneiden, salzen und 20 Minuten ziehen lassen. Trocken tupfen.',
+      'Scheiben mit Olivenöl bepinseln und in der Grillpfanne oder im Ofen (220 °C, ca. 15 Minuten) goldbraun garen.',
+      'Zwiebel und Knoblauch in 1 EL Öl andämpfen, Passata dazugeben und 15 Minuten einkochen. Würzen, Basilikum dazugeben.',
+      'Ofen auf 200 °C einstellen. In einer Form abwechselnd Sauce, Auberginen, Mozzarella und Parmesan einschichten. Mit Sauce und Parmesan abschliessen.',
+      'Ca. 30 Minuten backen und vor dem Servieren 10 Minuten ruhen lassen.',
+    ],
+  }),
+  rezept({
+    id: 'vitello-tonnato', titel: 'Vitello tonnato', untertitel: 'Kalbfleisch mit Thonsauce',
+    kueche: 'italien', gang: 'vorspeise', zeit: 120, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['festlich', 'gaeste'], saison: ['sommer'], hauptzutat: 'kalb', wiki: 'Vitello tonnato', emoji: '🐟',
+    portionen: 6,
+    zutaten: [
+      z(800, 'g', 'kalbsnuss'), z(1, 'l', 'fleischbouillon'), z(2, 'dl', 'weisswein'), z(1, '', 'rueebli'), z(1, '', 'zwiebel'), z(1, '', 'lorbeer'),
+      gruppe('Thonsauce', z(1, 'Dose', 'thon', 'ca. 150 g, abgetropft'), z(4, '', 'sardellen'), z(2, 'EL', 'kapern'), z(150, 'g', 'mayonnaise'),
+        z(1, '', 'zitrone', 'Saft'), z(null, '', 'pfeffer')),
+      z(2, 'EL', 'kapern', 'zum Garnieren'),
+    ],
+    schritte: [
+      'Bouillon mit Wein, Rüebli, Zwiebel und Lorbeer aufkochen. Fleisch hineinlegen und knapp unter dem Siedepunkt ca. 45 Minuten ziehen lassen (Kerntemperatur 58 °C).',
+      'Fleisch im Sud auskühlen lassen.',
+      'Thon, Sardellen, Kapern, Mayonnaise und Zitronensaft fein pürieren. Mit 3–4 EL Sud zu einer cremigen Sauce verdünnen und pfeffern.',
+      'Fleisch in hauchdünne Scheiben schneiden, auf einer Platte auslegen und mit der Sauce bedecken.',
+      'Mit Kapern garnieren und mindestens 1 Stunde kühl ziehen lassen.',
+    ],
+  }),
+  rezept({
+    id: 'tiramisu', titel: 'Tiramisù', untertitel: 'mit Mascarpone und Espresso',
+    kueche: 'italien', gang: 'dessert', zeit: 260, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['gaeste', 'festlich'], saison: [], hauptzutat: 'suess', wiki: 'Tiramisu', emoji: '☕',
+    portionen: 6,
+    zutaten: [
+      z(3, '', 'eier', 'frisch, getrennt'), z(80, 'g', 'zucker'), z(500, 'g', 'mascarpone'), z(3, 'dl', 'kaffee', 'Espresso, kalt'),
+      z(3, 'EL', 'marsala', 'nach Belieben'), z(200, 'g', 'loeffelbiskuits'), z(2, 'EL', 'kakao'), z(1, 'Prise', 'salz'),
+    ],
+    schritte: [
+      'Eigelb mit Zucker schaumig rühren, bis die Masse hell ist. Mascarpone darunterrühren.',
+      'Eiweiss mit Salz steif schlagen und sorgfältig unter die Creme ziehen.',
+      'Espresso mit Marsala mischen. Löffelbiskuits kurz darin wenden und eine Form damit auslegen.',
+      'Die Hälfte der Creme darauf verteilen, eine zweite Lage getränkte Biskuits darauflegen und mit der restlichen Creme abschliessen.',
+      'Zugedeckt mindestens 4 Stunden kühl stellen. Vor dem Servieren mit Kakao bestäuben.',
+    ],
+    tipp: 'Enthält rohe Eier: nur ganz frische Eier verwenden und innert 24 Stunden geniessen.',
+  }),
+  rezept({
+    id: 'panna-cotta', titel: 'Panna cotta', untertitel: 'mit Beerensauce',
+    kueche: 'italien', gang: 'dessert', zeit: 250, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['gaeste', 'festlich'], saison: ['sommer'], hauptzutat: 'suess', wiki: 'Panna cotta', emoji: '🍮',
+    zutaten: [
+      z(5, 'dl', 'rahm'), z(1, 'dl', 'milch'), z(60, 'g', 'zucker'), z(1, '', 'vanilleschote'), z(4, '', 'gelatine'),
+      z(300, 'g', 'beeren'), z(2, 'EL', 'puderzucker'),
+    ],
+    schritte: [
+      'Gelatine in kaltem Wasser 5 Minuten einweichen.',
+      'Rahm, Milch, Zucker und ausgekratzte Vanilleschote aufkochen und 5 Minuten leise köcheln.',
+      'Von der Platte nehmen, Vanilleschote entfernen und die ausgedrückte Gelatine darin auflösen.',
+      'In Gläser oder Förmchen füllen und mindestens 4 Stunden kühl stellen.',
+      'Beeren mit Puderzucker pürieren und über die Panna cotta geben.',
+    ],
+  }),
+];
