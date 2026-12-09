@@ -1,0 +1,338 @@
+// Italienische Küche, Teil 5: Gnocchi, Risotto, Polenta, Suppen und Gerichte mit Ei und Gemüse.
+import type { Rezept } from '../typen';
+import { gruppe, rezept, z } from './hilfen';
+
+export const ITALIEN_5: Rezept[] = [
+  rezept({
+    id: 'gnocchi-fatti-in-casa', titel: 'Gnocchi fatti in casa', untertitel: 'hausgemachte Kartoffelgnocchi mit Tomatensauce',
+    kueche: 'italien', gang: 'hauptgang', zeit: 90, aktiv: 50, schwierigkeit: 2,
+    anlaesse: ['kinder', 'gaeste'], saison: [], hauptzutat: 'kartoffeln', wiki: 'Gnocchi', emoji: '🥔',
+    zutaten: [
+      z(1, 'kg', 'kartoffeln_mehlig'), z(250, 'g', 'mehl'), z(1, '', 'eier'), z(1, 'TL', 'salz'),
+      gruppe('Tomatensauce', z(1, 'Zehe', 'knoblauch'), z(3, 'EL', 'olivenoel'), z(5, 'dl', 'passata'), z(1, 'Bund', 'basilikum'), z(null, '', 'salz')),
+      z(50, 'g', 'parmesan', 'gerieben'),
+    ],
+    schritte: [
+      'Kartoffeln in der Schale weich kochen, noch heiss schälen und durch das Passe-vite drücken. Etwas auskühlen lassen.',
+      'Mehl, Ei und Salz dazugeben und rasch zu einem weichen, nicht klebenden Teig verarbeiten – nicht zu lange kneten.',
+      'Teig zu daumendicken Rollen formen und in 2 cm lange Stücke schneiden. Nach Belieben über eine Gabel abrollen.',
+      'Für die Sauce Knoblauch im Öl andünsten, Passata dazugeben und 15 Minuten köcheln. Basilikum dazugeben und salzen.',
+      'Gnocchi portionenweise in siedendes Salzwasser geben. Sobald sie an die Oberfläche steigen, herausheben.',
+      'In der Sauce schwenken und mit Parmesan servieren.',
+    ],
+    tipp: 'Mehligkochende, eher alte Kartoffeln nehmen – je trockener, desto weniger Mehl braucht es und desto zarter werden die Gnocchi.',
+  }),
+  rezept({
+    id: 'gnocchi-romana', titel: 'Gnocchi alla romana', untertitel: 'überbackene Griessgnocchi mit Butter und Parmesan',
+    kueche: 'italien', gang: 'hauptgang', zeit: 75, aktiv: 25, schwierigkeit: 1,
+    anlaesse: ['kinder', 'alltag'], saison: [], hauptzutat: 'getreide', wiki: 'Gnocchi alla romana', emoji: '🧀',
+    zutaten: [
+      z(1, 'l', 'milch'), z(250, 'g', 'griess'), z(80, 'g', 'butter'), z(100, 'g', 'parmesan', 'gerieben'), z(2, '', 'eier', 'nur Eigelb'),
+      z(1, 'TL', 'salz'), z(null, '', 'muskat'),
+    ],
+    schritte: [
+      'Milch mit Salz, Muskat und 30 g Butter aufkochen. Griess unter Rühren einrieseln lassen und 10 Minuten zu einem dicken Brei köcheln.',
+      'Vom Herd nehmen, die Hälfte des Parmesans und das Eigelb einrühren.',
+      'Masse auf ein nasses Blech ca. 1 cm dick ausstreichen und vollständig auskühlen lassen.',
+      'Ofen auf 220 °C vorheizen. Mit einem Glas Rondellen ausstechen und dachziegelartig in eine ausgebutterte Form legen.',
+      'Restliche Butter schmelzen und darüberträufeln, mit dem restlichen Parmesan bestreuen und 20 Minuten goldbraun backen.',
+    ],
+  }),
+  rezept({
+    id: 'malfatti', titel: 'Malfatti', untertitel: 'Spinat-Ricotta-Klösschen mit Salbeibutter',
+    kueche: 'italien', gang: 'hauptgang', zeit: 50, aktiv: 35, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'alltag'], saison: ['fruehling'], hauptzutat: 'kaese', wiki: 'Gnudi', emoji: '🌿',
+    zutaten: [
+      z(500, 'g', 'spinat'), z(250, 'g', 'ricotta'), z(1, '', 'eier'), z(80, 'g', 'parmesan', 'gerieben'), z(50, 'g', 'mehl'),
+      z(null, '', 'muskat'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+      gruppe('Salbeibutter', z(60, 'g', 'butter'), z(10, 'Blatt', 'salbei')),
+    ],
+    schritte: [
+      'Spinat kurz blanchieren, sehr gut auspressen und fein hacken.',
+      'Mit Ricotta, Ei, der Hälfte des Parmesans und dem Mehl mischen. Mit Muskat, Salz und Pfeffer würzen.',
+      'Mit bemehlten Händen nussgrosse Klösschen formen und im Mehl wenden.',
+      'In leicht siedendem Salzwasser 3–4 Minuten ziehen lassen, bis sie aufsteigen.',
+      'Butter mit Salbei aufschäumen. Malfatti darin schwenken und mit dem restlichen Parmesan servieren.',
+    ],
+    tipp: '«Malfatti» heisst «schlecht gemacht» – sie dürfen ruhig unregelmässig aussehen.',
+  }),
+  rezept({
+    id: 'canederli', titel: 'Canederli', untertitel: 'Südtiroler Speckknödel in Bouillon',
+    kueche: 'italien', gang: 'hauptgang', zeit: 60, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['resten', 'alltag'], saison: ['herbst', 'winter'], hauptzutat: 'getreide', wiki: 'Canederli', emoji: '🥟',
+    zutaten: [
+      z(300, 'g', 'brot', 'altbacken, gewürfelt'), z(150, 'g', 'speck_tirol', 'klein gewürfelt'), z(1, '', 'zwiebel', 'fein gehackt'),
+      z(20, 'g', 'butter'), z(2.5, 'dl', 'milch'), z(3, '', 'eier'), z(2, 'EL', 'mehl'), z(1, 'Bund', 'schnittlauch'),
+      z(0.5, 'Bund', 'petersilie'), z(1.2, 'l', 'fleischbouillon'), z(null, '', 'muskat'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Zwiebel und Speck in der Butter andünsten.',
+      'Brotwürfel in eine Schüssel geben. Milch und Eier verquirlen, darübergiessen, Speck, Zwiebel und gehackte Kräuter dazugeben. Mischen und 20 Minuten ziehen lassen.',
+      'Mehl untermischen und würzen. Mit nassen Händen 8 Knödel formen.',
+      'In leicht siedendem Salzwasser ca. 15 Minuten ziehen lassen.',
+      'Je zwei Knödel in einem Teller mit heisser Bouillon und Schnittlauch servieren – oder ohne Brühe mit zerlassener Butter und Krautsalat.',
+    ],
+  }),
+  rezept({
+    id: 'pizzoccheri', titel: 'Pizzoccheri della Valtellina', untertitel: 'Buchweizennudeln mit Wirz, Kartoffeln und Käse',
+    kueche: 'italien', gang: 'hauptgang', zeit: 50, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'alltag'], saison: ['winter'], hauptzutat: 'teigwaren', wiki: 'Pizzoccheri', emoji: '🧀',
+    zutaten: [
+      z(350, 'g', 'pizzoccheri'), z(300, 'g', 'kartoffeln_fest', 'gewürfelt'), z(300, 'g', 'wirz', 'in Streifen'),
+      z(250, 'g', 'fontina', 'oder Valtellina Casera, in Scheiben'), z(80, 'g', 'parmesan', 'gerieben'), z(100, 'g', 'butter'),
+      z(2, 'Zehe', 'knoblauch', 'in Scheiben'), z(8, 'Blatt', 'salbei'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Kartoffeln in reichlich Salzwasser 5 Minuten kochen. Wirz und Pizzoccheri dazugeben und alles zusammen ca. 10 Minuten garen.',
+      'Butter mit Knoblauch und Salbei goldbraun aufschäumen.',
+      'Einen Teil von Nudeln und Gemüse mit einer Schaumkelle in eine vorgewärmte Schüssel heben, mit Käse und Parmesan bestreuen. Schichten wiederholen.',
+      'Die heisse Salbeibutter darübergiessen, kurz mischen und sofort mit Pfeffer servieren.',
+    ],
+    tipp: 'Die Bündner Pizokel sind die nahen Verwandten aus dem Puschlav.',
+  }),
+  rezept({
+    id: 'crespelle-fiorentina', titel: 'Crespelle alla fiorentina', untertitel: 'gefüllte Crêpes mit Spinat und Ricotta',
+    kueche: 'italien', gang: 'hauptgang', zeit: 75, aktiv: 45, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'kinder'], saison: [], hauptzutat: 'eier', wiki: 'Crespelle', emoji: '🥞',
+    zutaten: [
+      gruppe('Crespelle', z(125, 'g', 'mehl'), z(2.5, 'dl', 'milch'), z(2, '', 'eier'), z(1, 'Prise', 'salz'), z(1, 'EL', 'butter', 'zum Backen')),
+      gruppe('Füllung', z(400, 'g', 'spinat'), z(250, 'g', 'ricotta'), z(50, 'g', 'parmesan', 'gerieben'), z(null, '', 'muskat'), z(null, '', 'salz')),
+      gruppe('Béchamel', z(30, 'g', 'butter'), z(30, 'g', 'mehl'), z(4, 'dl', 'milch')),
+      z(2, 'dl', 'passata'), z(30, 'g', 'parmesan', 'zum Bestreuen'),
+    ],
+    schritte: [
+      'Mehl, Milch, Eier und Salz zu einem glatten Teig verrühren, 20 Minuten ruhen lassen. In einer beschichteten Pfanne 8 dünne Crespelle backen.',
+      'Spinat blanchieren, gut auspressen, hacken und mit Ricotta und Parmesan mischen. Würzen.',
+      'Für die Béchamel Butter schmelzen, Mehl andünsten, Milch dazurühren und 5 Minuten köcheln. Salzen.',
+      'Ofen auf 200 °C vorheizen. Crespelle mit der Füllung bestreichen, zweimal falten (Dreiecke) oder aufrollen.',
+      'In eine ausgebutterte Form legen, mit Béchamel und Passata übergiessen, mit Parmesan bestreuen und 20 Minuten backen.',
+    ],
+  }),
+  rezept({
+    id: 'risotto-zucca', titel: 'Risotto alla zucca', untertitel: 'Kürbisrisotto mit Salbei',
+    kueche: 'italien', gang: 'hauptgang', zeit: 40, aktiv: 35, schwierigkeit: 1,
+    anlaesse: ['alltag', 'gaeste'], saison: ['herbst'], hauptzutat: 'reis', wiki: 'Risotto', emoji: '🎃',
+    zutaten: [
+      z(320, 'g', 'risottoreis'), z(500, 'g', 'kuerbis', 'geschält, gewürfelt'), z(1, '', 'zwiebel', 'fein gehackt'), z(2, 'EL', 'olivenoel'),
+      z(1, 'dl', 'weisswein'), z(1.2, 'l', 'bouillon', 'heiss'), z(40, 'g', 'butter'), z(60, 'g', 'parmesan', 'gerieben'),
+      z(8, 'Blatt', 'salbei'), z(null, '', 'muskat'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Zwiebel im Öl glasig dünsten. Kürbis dazugeben und 5 Minuten mitdünsten.',
+      'Reis dazugeben und unter Rühren glasig werden lassen. Mit Weisswein ablöschen.',
+      'Nach und nach heisse Bouillon dazugiessen und unter häufigem Rühren 18 Minuten garen. Der Kürbis zerfällt dabei und macht das Risotto cremig.',
+      'Salbei in der Hälfte der Butter knusprig braten.',
+      'Risotto vom Herd nehmen, restliche Butter und Parmesan einrühren (mantecare), würzen und mit der Salbeibutter servieren.',
+    ],
+  }),
+  rezept({
+    id: 'risotto-asparagi', titel: 'Risotto agli asparagi', untertitel: 'mit grünen Spargeln und Zitrone',
+    kueche: 'italien', gang: 'hauptgang', zeit: 40, aktiv: 35, schwierigkeit: 1,
+    anlaesse: ['gaeste'], saison: ['fruehling'], hauptzutat: 'reis', wiki: 'Gemüsespargel', emoji: '🌱',
+    zutaten: [
+      z(320, 'g', 'risottoreis'), z(500, 'g', 'spargeln_gruen'), z(1, '', 'schalotte', 'fein gehackt'), z(2, 'EL', 'olivenoel'),
+      z(1, 'dl', 'weisswein'), z(1.2, 'l', 'bouillon', 'heiss'), z(40, 'g', 'butter'), z(60, 'g', 'parmesan', 'gerieben'),
+      z(1, '', 'zitrone', 'abgeriebene Schale'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Holzige Enden der Spargeln abschneiden. Spitzen abschneiden und beiseitelegen, Stangen in 1 cm Stücke schneiden.',
+      'Schalotte im Öl andünsten, Reis dazugeben und glasig werden lassen. Mit Weisswein ablöschen.',
+      'Nach und nach Bouillon dazugiessen und unter Rühren garen. Nach 8 Minuten die Spargelstücke, nach 14 Minuten die Spitzen dazugeben.',
+      'Nach ca. 18 Minuten vom Herd nehmen, Butter, Parmesan und Zitronenschale einrühren und 2 Minuten zugedeckt ruhen lassen.',
+    ],
+  }),
+  rezept({
+    id: 'risotto-radicchio', titel: 'Risotto al radicchio', untertitel: 'mit Radicchio Trevisano und Gorgonzola',
+    kueche: 'italien', gang: 'hauptgang', zeit: 35, aktiv: 30, schwierigkeit: 1,
+    anlaesse: ['gaeste'], saison: ['winter'], hauptzutat: 'reis', wiki: 'Radicchio', emoji: '🥬',
+    zutaten: [
+      z(320, 'g', 'risottoreis'), z(300, 'g', 'radicchio', 'in Streifen'), z(1, '', 'zwiebel', 'fein gehackt'), z(2, 'EL', 'olivenoel'),
+      z(1.5, 'dl', 'rotwein'), z(1.2, 'l', 'bouillon', 'heiss'), z(30, 'g', 'butter'), z(100, 'g', 'gorgonzola'),
+      z(40, 'g', 'parmesan', 'gerieben'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Zwiebel im Öl andünsten. Zwei Drittel des Radicchios dazugeben und zusammenfallen lassen.',
+      'Reis dazugeben, glasig werden lassen und mit Rotwein ablöschen.',
+      'Nach und nach Bouillon dazugiessen und unter Rühren ca. 18 Minuten garen.',
+      'Vom Herd nehmen, Butter, Gorgonzola und Parmesan einrühren. Würzen und mit dem restlichen, rohen Radicchio servieren.',
+    ],
+  }),
+  rezept({
+    id: 'risotto-barolo', titel: 'Risotto al Barolo', untertitel: 'Rotweinrisotto aus dem Piemont',
+    kueche: 'italien', gang: 'hauptgang', zeit: 35, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['festlich', 'gaeste'], saison: ['herbst', 'winter'], hauptzutat: 'reis', wiki: 'Barolo', emoji: '🍷',
+    zutaten: [
+      z(320, 'g', 'risottoreis'), z(2, '', 'schalotte', 'fein gehackt'), z(50, 'g', 'butter'), z(4, 'dl', 'rotwein', 'Barolo oder Nebbiolo'),
+      z(1, 'l', 'fleischbouillon', 'heiss'), z(80, 'g', 'parmesan', 'gerieben'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Schalotten in der Hälfte der Butter weich dünsten.',
+      'Reis dazugeben und unter Rühren rösten, bis er glasig ist.',
+      'Ein Drittel des Weins dazugiessen und einkochen lassen. Abwechselnd Wein und Bouillon nach und nach dazugeben und unter Rühren ca. 18 Minuten garen.',
+      'Vom Herd nehmen, restliche Butter und Parmesan kräftig einrühren. Würzen und 2 Minuten ruhen lassen.',
+    ],
+    tipp: 'Ideal als Beilage zu geschmortem Fleisch – oder mit gebratener Salsiccia obendrauf.',
+  }),
+  rezept({
+    id: 'polenta-concia', titel: 'Polenta concia', untertitel: 'Polenta mit Fontina und brauner Butter',
+    kueche: 'italien', gang: 'hauptgang', zeit: 60, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag', 'gaeste'], saison: ['winter'], hauptzutat: 'getreide', wiki: 'Polenta', emoji: '🧀',
+    zutaten: [
+      z(1.5, 'l', 'wasser'), z(300, 'g', 'polenta'), z(1, 'TL', 'salz'), z(200, 'g', 'fontina', 'gewürfelt'),
+      z(60, 'g', 'parmesan', 'gerieben'), z(80, 'g', 'butter'), z(1, 'Zehe', 'knoblauch', 'nach Belieben'), z(6, 'Blatt', 'salbei'),
+    ],
+    schritte: [
+      'Salzwasser aufkochen, Polenta unter Rühren einrieseln lassen und bei kleiner Hitze unter häufigem Rühren 40–45 Minuten köcheln.',
+      'Fontina und Parmesan einrühren, bis sie geschmolzen sind.',
+      'Butter mit Knoblauch und Salbei haselnussbraun aufschäumen.',
+      'Polenta in Teller verteilen und mit der braunen Butter übergiessen.',
+    ],
+    tipp: 'Aus dem Aostatal und dem Piemont – reichhaltig und ideal an kalten Tagen.',
+  }),
+  rezept({
+    id: 'polenta-salsiccia', titel: 'Polenta con salsiccia', untertitel: 'mit Bratwurst in Tomatensauce',
+    kueche: 'italien', gang: 'hauptgang', zeit: 60, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag', 'kinder'], saison: ['herbst', 'winter'], hauptzutat: 'wurst', wiki: 'Salsiccia', emoji: '🌭',
+    zutaten: [
+      z(600, 'g', 'salsiccia', 'in Stücken'), z(1, '', 'zwiebel', 'gehackt'), z(2, 'EL', 'olivenoel'), z(1, 'dl', 'rotwein'),
+      z(5, 'dl', 'passata'), z(1, 'Zweig', 'rosmarin'), z(1.4, 'l', 'wasser'), z(300, 'g', 'polenta'), z(30, 'g', 'butter'),
+      z(50, 'g', 'parmesan', 'gerieben'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Salsicce im Öl rundum anbraten. Zwiebel dazugeben und andünsten.',
+      'Mit Rotwein ablöschen, Passata und Rosmarin dazugeben und zugedeckt 30 Minuten köcheln. Abschmecken.',
+      'Salzwasser aufkochen, Polenta einrieseln lassen und unter häufigem Rühren 40 Minuten köcheln. Butter und Parmesan einrühren.',
+      'Polenta auf ein Holzbrett oder in Teller giessen und die Salsicce mit der Sauce darauf verteilen.',
+    ],
+  }),
+  rezept({
+    id: 'zuppa-lenticchie', titel: 'Zuppa di lenticchie', untertitel: 'Linsensuppe mit Pancetta und Rosmarin',
+    kueche: 'italien', gang: 'suppe', zeit: 50, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['alltag', 'festlich'], saison: ['winter'], hauptzutat: 'gemuese', wiki: 'Linsensuppe', emoji: '🍲',
+    zutaten: [
+      z(300, 'g', 'linsen'), z(80, 'g', 'pancetta', 'gewürfelt'), z(1, '', 'zwiebel'), z(1, '', 'rueebli'), z(1, '', 'stangensellerie'),
+      z(2, 'Zehe', 'knoblauch'), z(3, 'EL', 'olivenoel'), z(1, 'EL', 'tomatenpuree'), z(1.2, 'l', 'bouillon'),
+      z(1, 'Zweig', 'rosmarin'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Zwiebel, Rüebli, Sellerie und Knoblauch fein hacken und mit der Pancetta im Öl 8 Minuten dünsten.',
+      'Tomatenpüree kurz mitrösten. Linsen, Bouillon und Rosmarin dazugeben.',
+      'Zugedeckt 35 Minuten köcheln, bis die Linsen weich sind. Rosmarin entfernen.',
+      'Abschmecken und mit einem Faden Olivenöl und geröstetem Brot servieren.',
+    ],
+    tipp: 'An Silvester essen die Italiener Linsen – sie sollen im neuen Jahr Geld bringen.',
+  }),
+  rezept({
+    id: 'zuppa-farro', titel: 'Zuppa di farro', untertitel: 'toskanische Dinkelsuppe mit Bohnen',
+    kueche: 'italien', gang: 'suppe', zeit: 60, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag'], saison: ['herbst', 'winter'], hauptzutat: 'getreide', wiki: 'Emmer (Getreide)', emoji: '🌾',
+    zutaten: [
+      z(200, 'g', 'farro'), z(1, 'Dose', 'borlotti'), z(1, '', 'zwiebel'), z(1, '', 'rueebli'), z(1, '', 'stangensellerie'),
+      z(2, 'Zehe', 'knoblauch'), z(4, 'EL', 'olivenoel'), z(2, '', 'tomaten', 'gewürfelt'), z(1.5, 'l', 'bouillon'),
+      z(1, 'Zweig', 'rosmarin'), z(1, 'Zweig', 'salbei'), z(40, 'g', 'parmesan'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Farro in einem Sieb gut abspülen.',
+      'Zwiebel, Rüebli, Sellerie und Knoblauch fein hacken und im Öl 10 Minuten dünsten.',
+      'Farro, Tomaten, Kräuter und Bouillon dazugeben und 30 Minuten köcheln.',
+      'Die Hälfte der Bohnen pürieren, alle Bohnen in die Suppe geben und weitere 10 Minuten köcheln.',
+      'Abschmecken und mit Parmesan und Olivenöl servieren.',
+    ],
+  }),
+  rezept({
+    id: 'zuppa-pavese', titel: 'Zuppa pavese', untertitel: 'Bouillon mit Ei auf geröstetem Brot',
+    kueche: 'italien', gang: 'suppe', zeit: 15, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['schnell', 'alltag'], saison: [], hauptzutat: 'eier', wiki: 'Zuppa pavese', emoji: '🥚',
+    zutaten: [
+      z(1, 'l', 'fleischbouillon', 'kräftig'), z(4, 'Scheibe', 'brot', 'Weissbrot'), z(30, 'g', 'butter'), z(4, '', 'eier', 'sehr frisch'),
+      z(60, 'g', 'parmesan', 'gerieben'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Brotscheiben in der Butter beidseitig goldbraun rösten und in tiefe Teller legen.',
+      'Auf jede Scheibe vorsichtig ein rohes Ei aufschlagen und mit Parmesan bestreuen.',
+      'Bouillon sprudelnd aufkochen und langsam am Tellerrand hineingiessen, sodass das Eiweiss stockt und das Eigelb flüssig bleibt.',
+      'Mit Pfeffer und restlichem Parmesan sofort servieren.',
+    ],
+  }),
+  rezept({
+    id: 'passatelli', titel: 'Passatelli in brodo', untertitel: 'Brösel-Parmesan-Nudeln in Bouillon',
+    kueche: 'italien', gang: 'suppe', zeit: 30, aktiv: 20, schwierigkeit: 2,
+    anlaesse: ['festlich', 'alltag'], saison: ['winter'], hauptzutat: 'eier', wiki: 'Passatelli', emoji: '🍜',
+    zutaten: [
+      z(100, 'g', 'paniermehl', 'fein'), z(100, 'g', 'parmesan', 'fein gerieben'), z(3, '', 'eier'), z(20, 'g', 'butter', 'weich'),
+      z(1, '', 'zitrone', 'abgeriebene Schale'), z(null, '', 'muskat'), z(1.2, 'l', 'fleischbouillon', 'kräftig'),
+    ],
+    schritte: [
+      'Paniermehl, Parmesan, Eier, Butter, Zitronenschale und Muskat zu einem festen, kompakten Teig verkneten. 20 Minuten ruhen lassen.',
+      'Bouillon aufkochen.',
+      'Teig portionenweise durch eine Kartoffelpresse mit groben Löchern direkt über der Bouillon drücken und die Stränge in 4 cm Länge abschneiden.',
+      'Passatelli 1–2 Minuten ziehen lassen, bis sie an die Oberfläche steigen. In der Bouillon servieren.',
+    ],
+  }),
+  rezept({
+    id: 'frittata-di-pasta', titel: 'Frittata di pasta', untertitel: 'neapolitanische Spaghetti-Frittata',
+    kueche: 'italien', gang: 'hauptgang', zeit: 30, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['resten', 'kinder', 'schnell'], saison: [], hauptzutat: 'eier', wiki: 'Frittata', emoji: '🍳',
+    zutaten: [
+      z(400, 'g', 'spaghetti', 'gekocht (Reste)'), z(5, '', 'eier'), z(80, 'g', 'parmesan', 'gerieben'), z(100, 'g', 'schinken', 'gewürfelt'),
+      z(150, 'g', 'mozzarella', 'gewürfelt'), z(3, 'EL', 'olivenoel'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Eier mit Parmesan, Salz und Pfeffer verquirlen. Spaghetti, Schinken und Mozzarella untermischen.',
+      'Öl in einer beschichteten Bratpfanne erhitzen. Masse hineingeben und flach drücken.',
+      'Bei mittlerer Hitze 8–10 Minuten braten, bis die Unterseite knusprig ist.',
+      'Mit Hilfe eines Tellers wenden und weitere 6–8 Minuten braten. Warm oder kalt in Stücken servieren.',
+    ],
+    tipp: 'Auch mit Resten von Spaghetti an Tomatensauce – dann Schinken und Mozzarella weglassen.',
+  }),
+  rezept({
+    id: 'uova-purgatorio', titel: 'Uova in purgatorio', untertitel: 'pochierte Eier in würziger Tomatensauce',
+    kueche: 'italien', gang: 'hauptgang', zeit: 25, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['schnell', 'alltag'], saison: [], hauptzutat: 'eier', wiki: 'Uova in purgatorio', emoji: '🍳',
+    zutaten: [
+      z(1, 'Zehe', 'knoblauch', 'in Scheiben'), z(3, 'EL', 'olivenoel'), z(1, 'Prise', 'chiliflocken'), z(1, 'Dose', 'pelati'),
+      z(8, '', 'eier'), z(1, 'Bund', 'basilikum'), z(40, 'g', 'parmesan', 'gerieben'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+      z(4, 'Scheibe', 'ciabatta', 'geröstet'),
+    ],
+    schritte: [
+      'Knoblauch und Chili im Öl in einer weiten Pfanne andünsten.',
+      'Pelati dazugeben, salzen und 10 Minuten einkochen lassen.',
+      'Mit einem Löffel 8 Mulden in die Sauce drücken und je ein Ei hineinschlagen.',
+      'Zugedeckt bei kleiner Hitze 6–8 Minuten garen, bis das Eiweiss gestockt ist.',
+      'Mit Basilikum, Parmesan und Pfeffer bestreuen und mit geröstetem Brot servieren.',
+    ],
+  }),
+  rezept({
+    id: 'melanzane-ripiene', titel: 'Melanzane ripiene', untertitel: 'gefüllte Auberginen mit Tomaten und Mozzarella',
+    kueche: 'italien', gang: 'hauptgang', zeit: 60, aktiv: 25, schwierigkeit: 1,
+    anlaesse: ['alltag', 'gaeste'], saison: ['sommer'], hauptzutat: 'gemuese', wiki: 'Aubergine', emoji: '🍆',
+    zutaten: [
+      z(2, '', 'aubergine', 'gross'), z(4, 'EL', 'olivenoel'), z(1, 'Zehe', 'knoblauch'), z(300, 'g', 'cherrytomaten', 'geviertelt'),
+      z(125, 'g', 'mozzarella', 'gewürfelt'), z(50, 'g', 'parmesan', 'gerieben'), z(3, 'EL', 'paniermehl'), z(1, 'EL', 'kapern'),
+      z(1, 'Bund', 'basilikum'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Ofen auf 200 °C vorheizen. Auberginen längs halbieren, Fruchtfleisch bis auf 1 cm Rand herauslösen und würfeln.',
+      'Auberginenhälften salzen, mit Öl bepinseln und mit der Schnittfläche nach unten 15 Minuten vorbacken.',
+      'Auberginenwürfel mit Knoblauch im restlichen Öl 8 Minuten braten. Tomaten und Kapern dazugeben und 5 Minuten köcheln.',
+      'Vom Herd nehmen, Mozzarella, die Hälfte des Parmesans und Basilikum untermischen und würzen.',
+      'Auberginenhälften füllen, mit Paniermehl und restlichem Parmesan bestreuen und 20 Minuten goldbraun backen.',
+    ],
+  }),
+  rezept({
+    id: 'pomodori-riso', titel: 'Pomodori al riso', untertitel: 'römische Reistomaten mit Ofenkartoffeln',
+    kueche: 'italien', gang: 'hauptgang', zeit: 90, aktiv: 25, schwierigkeit: 1,
+    anlaesse: ['alltag', 'kinder'], saison: ['sommer'], hauptzutat: 'reis', wiki: 'Pomodori al riso', emoji: '🍅',
+    zutaten: [
+      z(8, '', 'tomaten', 'gross, rund'), z(8, 'EL', 'risottoreis'), z(1, 'Zehe', 'knoblauch', 'gepresst'), z(1, 'Bund', 'basilikum'),
+      z(1, 'TL', 'oregano'), z(6, 'EL', 'olivenoel'), z(600, 'g', 'kartoffeln_fest', 'in Schnitzen'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Deckel der Tomaten abschneiden, Inneres mit einem Löffel herauslösen und durch ein Sieb streichen bzw. pürieren.',
+      'Tomatenpüree mit Reis, Knoblauch, gehacktem Basilikum, Oregano, 3 EL Öl, Salz und Pfeffer mischen und 30 Minuten ziehen lassen.',
+      'Ofen auf 180 °C vorheizen. Tomaten in eine geölte Form stellen, zu drei Vierteln mit der Reismischung füllen und Deckel aufsetzen.',
+      'Kartoffelschnitze mit restlichem Öl und Salz mischen und um die Tomaten verteilen.',
+      'Ca. 1 Stunde backen, bis der Reis gar ist. Lauwarm schmecken sie am besten.',
+    ],
+  }),
+];

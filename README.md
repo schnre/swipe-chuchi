@@ -7,7 +7,7 @@ GitHub Pages, installierbare PWA, Daten im localStorage. Design nach den Apple H
 
 ## Funktionen
 
-- **Rezepte:** 80 eigene Rezepte (50 Schweiz, 15 Thai, 15 Italien), Suche nach Gericht oder Zutat,
+- **Rezepte:** 320 eigene Rezepte (170 Schweiz, 15 Thai, 135 Italien), Suche nach Gericht oder Zutat,
   Schnellfilter und Filterblatt (Küche, Zeit, Schwierigkeit, Gang, Anlass, Hauptzutat, Saison,
   vegetarisch, Favoriten), Sortierung, «Was koche ich heute?» mit Würfel.
 - **Rezeptdetail:** Portionen umrechnen, Zutaten und Schritte abhaken, Kochmodus (Bildschirm bleibt an),

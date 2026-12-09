@@ -6,7 +6,7 @@ export type Anlass = 'alltag' | 'schnell' | 'gaeste' | 'festlich' | 'resten' | '
 export type Saison = 'fruehling' | 'sommer' | 'herbst' | 'winter';
 export type Hauptzutat =
   | 'kartoffeln' | 'teigwaren' | 'reis' | 'getreide' | 'kaese' | 'eier' | 'gemuese'
-  | 'poulet' | 'rind' | 'kalb' | 'schwein' | 'wurst' | 'fisch' | 'crevetten' | 'suess';
+  | 'poulet' | 'rind' | 'kalb' | 'schwein' | 'lamm' | 'wild' | 'wurst' | 'fisch' | 'crevetten' | 'suess';
 
 export type Einheit =
   | '' | 'g' | 'kg' | 'dl' | 'l' | 'EL' | 'TL' | 'Prise' | 'Bund' | 'Dose' | 'Zehe'

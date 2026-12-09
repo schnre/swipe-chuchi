@@ -22,7 +22,7 @@ export const SAISONS: Record<Saison, string> = {
 
 export const HAUPTZUTATEN: Record<Hauptzutat, string> = {
   kartoffeln: 'Kartoffeln', teigwaren: 'Teigwaren', reis: 'Reis', getreide: 'Mehl & Getreide', kaese: 'Käse', eier: 'Eier',
-  gemuese: 'Gemüse', poulet: 'Poulet', rind: 'Rind', kalb: 'Kalb', schwein: 'Schwein', wurst: 'Wurst',
+  gemuese: 'Gemüse', poulet: 'Poulet', rind: 'Rind', kalb: 'Kalb', schwein: 'Schwein', lamm: 'Lamm', wild: 'Wild & Kaninchen', wurst: 'Wurst',
   fisch: 'Fisch', crevetten: 'Crevetten', suess: 'Süsses',
 };
 
