@@ -82,4 +82,18 @@ export const ZUTATEN_CH: Record<string, Zutat> = {
   apfelmost: { n: 'Apfelmost (Süssmost)', k: 'getraenke' },
   madeira: { n: 'Madeira', k: 'getraenke' },
   cognac: { n: 'Cognac', k: 'getraenke' },
+  // Ergänzungen für Teil 9
+  preiselbeeren: { n: 'Preiselbeeren (Glas)', k: 'backen' },
+  rehruecken: { n: 'Rehrückenfilet', k: 'fleisch', f: 1 },
+  wildfond: { n: 'Wildfond', k: 'vorrat', v: 'fleischbouillon' },
+  lammkoteletts: { n: 'Lammkotelett', p: 'Lammkoteletts', k: 'fleisch', f: 1 },
+  kalbsnierli: { n: 'Kalbsnierli', k: 'fleisch', f: 1 },
+  kalbshaxe_ganz: { n: 'ganze Kalbshaxe', k: 'fleisch', f: 1 },
+  ochsenschwanz: { n: 'Ochsenschwanz', k: 'fleisch', f: 1 },
+  rindszunge: { n: 'Rindszunge', k: 'fleisch', f: 1 },
+  schweinshaxe: { n: 'Schweinshaxe (Gnagi)', p: 'Schweinshaxen', k: 'fleisch', f: 1 },
+  schueblig: { n: 'St. Galler Schüblig', p: 'St. Galler Schüblige', k: 'fleisch', f: 1 },
+  toastbrot: { n: 'Toastbrot', k: 'brot' },
+  cocktailkirschen: { n: 'Cocktailkirsche', p: 'Cocktailkirschen', k: 'backen' },
+  bier: { n: 'Bier', k: 'getraenke' },
 };

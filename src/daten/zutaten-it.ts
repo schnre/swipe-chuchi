@@ -74,4 +74,11 @@ export const ZUTATEN_IT: Record<string, Zutat> = {
   grappa: { n: 'Grappa', k: 'getraenke' },
   rum: { n: 'Rum', k: 'getraenke' },
   vin_santo: { n: 'Vin Santo', k: 'getraenke', v: 'marsala' },
+  // Ergänzungen für Teil 8
+  artischockenherzen: { n: 'Artischockenherzen (Glas)', k: 'vorrat' },
+  salame_piccante: { n: 'scharfe Salami', k: 'fleisch', f: 1 },
+  schweinsbauch: { n: 'Schweinsbauch mit Schwarte', k: 'fleisch', f: 1 },
+  schweinsrippli: { n: 'Schweinsrippchen, frisch', k: 'fleisch', f: 1 },
+  t_bone: { n: 'T-Bone-Steak', k: 'fleisch', f: 1 },
+  pfeffer_gruen: { n: 'grüner Pfeffer (eingelegt)', k: 'gewuerze' },
 };
