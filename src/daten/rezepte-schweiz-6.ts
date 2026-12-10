@@ -1,0 +1,335 @@
+// Schweizer Küche, Teil 6: Käse, Kartoffeln, Gemüse, Salate und Beilagen. Eigene Rezepte im klassischen Stil.
+import type { Rezept } from '../typen';
+import { gruppe, rezept, z } from './hilfen';
+
+export const SCHWEIZ_6: Rezept[] = [
+  rezept({
+    id: 'croute-champignons', titel: 'Croûte aux champignons', untertitel: 'Pilzschnitte an Rahmsauce',
+    kueche: 'schweiz', gang: 'hauptgang', zeit: 25, aktiv: 25, schwierigkeit: 1,
+    anlaesse: ['schnell', 'alltag'], saison: ['herbst'], hauptzutat: 'gemuese', wiki: 'Champignons', emoji: '🍄',
+    zutaten: [
+      z(4, 'Scheibe', 'halbweissbrot', 'ca. 1,5 cm dick'), z(30, 'g', 'butter'), z(500, 'g', 'pilze', 'gemischt, in Scheiben'),
+      z(2, '', 'schalotte', 'gehackt'), z(1, 'dl', 'weisswein'), z(2, 'dl', 'rahm'), z(1, 'EL', 'zitrone', 'Saft'),
+      z(0.5, 'Bund', 'petersilie', 'gehackt'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Brotscheiben in der Hälfte der Butter beidseitig goldbraun rösten. Auf Teller legen und warm halten.',
+      'Restliche Butter in einer grossen Bratpfanne erhitzen. Pilze darin bei starker Hitze anbraten, bis die Flüssigkeit verdampft ist.',
+      'Schalotten dazugeben und kurz mitdünsten. Mit Weisswein ablöschen und einkochen lassen.',
+      'Rahm dazugiessen und sämig einkochen. Mit Zitronensaft, Salz und Pfeffer abschmecken, Petersilie untermischen.',
+      'Pilze mit der Sauce auf die Brotscheiben verteilen und sofort servieren.',
+    ],
+    tipp: 'Mit einer Scheibe Schinken unter den Pilzen und etwas Käse darüber kurz überbacken wird ein «Croûte forestière» daraus.',
+  }),
+  rezept({
+    id: 'kardy-gratin', titel: 'Genfer Kardy-Gratin', untertitel: 'Gratin de cardons',
+    kueche: 'schweiz', gang: 'beilage', zeit: 75, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['festlich', 'gaeste'], saison: ['winter'], hauptzutat: 'gemuese', wiki: 'Cardy', emoji: '🥬',
+    zutaten: [
+      z(1, 'kg', 'kardy', 'gerüstet oder aus dem Glas'), z(1, '', 'zitrone', 'Saft'), z(30, 'g', 'butter'), z(2, 'EL', 'mehl'),
+      z(3, 'dl', 'milch'), z(1, 'dl', 'rahm'), z(100, 'g', 'gruyere', 'gerieben'), z(null, '', 'muskat'),
+      z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Frische Kardy von Fäden und Blättern befreien, in 5 cm lange Stücke schneiden und sofort in Zitronenwasser legen.',
+      'In Salzwasser mit etwas Zitronensaft ca. 40 Minuten weich kochen, abgiessen. (Kardy aus dem Glas nur abtropfen.)',
+      'Ofen auf 200 °C vorheizen. Butter schmelzen, Mehl darin andünsten, Milch und Rahm unter Rühren dazugiessen und 5 Minuten zu einer Béchamel köcheln. Würzen, die Hälfte des Käses einrühren.',
+      'Kardy in eine ausgebutterte Gratinform geben, mit der Sauce übergiessen und mit dem restlichen Käse bestreuen.',
+      'In der Mitte des Ofens 20–25 Minuten goldbraun überbacken.',
+    ],
+    tipp: 'In Genf gehört der Kardy-Gratin an Weihnachten auf den Tisch. Die Genfer Kardy sind AOP-geschützt.',
+  }),
+  rezept({
+    id: 'ofetori', titel: 'Ofetori', untertitel: 'überbackener Kartoffelstock mit Speck',
+    kueche: 'schweiz', gang: 'hauptgang', zeit: 60, aktiv: 25, schwierigkeit: 1,
+    anlaesse: ['alltag', 'kinder', 'resten'], saison: ['herbst', 'winter'], hauptzutat: 'kartoffeln', emoji: '🥔',
+    zutaten: [
+      z(1, 'kg', 'kartoffeln_mehlig'), z(2, 'dl', 'milch'), z(1, 'dl', 'rahm'), z(40, 'g', 'butter'), z(2, '', 'eier'),
+      z(150, 'g', 'speck'), z(1, '', 'zwiebel', 'gehackt'), z(80, 'g', 'reibkaese'), z(null, '', 'muskat'),
+      z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Kartoffeln schälen, in Stücke schneiden und in Salzwasser weich kochen. Abgiessen und kurz ausdampfen lassen.',
+      'Kartoffeln durch das Passe-vite drücken. Milch, Rahm und Butter erwärmen und unterrühren. Eier darunterziehen, mit Muskat, Salz und Pfeffer würzen.',
+      'Ofen auf 200 °C vorheizen. Speck und Zwiebel in einer Bratpfanne knusprig braten.',
+      'Die Hälfte des Kartoffelstocks in eine ausgebutterte Gratinform geben, Speck und Zwiebeln darauf verteilen, mit dem restlichen Stock bedecken.',
+      'Mit Käse bestreuen und in der oberen Ofenhälfte 20–25 Minuten goldbraun backen.',
+    ],
+    tipp: 'Ein alter Innerschweizer Ofenschmaus – dazu Apfelmus oder ein Salat.',
+  }),
+  rezept({
+    id: 'rys-und-pohr', titel: 'Rys und Pohr', untertitel: 'Urner Reis mit Lauch und Käse',
+    kueche: 'schweiz', gang: 'hauptgang', zeit: 35, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag', 'schnell'], saison: ['herbst', 'winter'], hauptzutat: 'reis', emoji: '🍚',
+    zutaten: [
+      z(2, '', 'lauch', 'in Ringen'), z(1, '', 'zwiebel', 'gehackt'), z(40, 'g', 'butter'), z(300, 'g', 'risottoreis'),
+      z(1, 'l', 'bouillon', 'heiss'), z(100, 'g', 'bergkaese', 'gerieben'), z(1, '', 'zwiebel', 'in Ringen, für die Garnitur'),
+      z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Gehackte Zwiebel in der Hälfte der Butter andünsten. Lauch dazugeben und 5 Minuten mitdünsten.',
+      'Reis dazugeben und kurz mitdünsten. Bouillon dazugiessen und zugedeckt bei kleiner Hitze ca. 18 Minuten köcheln, bis der Reis weich und sämig ist.',
+      'Zwiebelringe in der restlichen Butter goldbraun rösten.',
+      'Käse unter den Reis ziehen, pfeffern und mit den Röstzwiebeln servieren.',
+    ],
+    tipp: '«Pohr» heisst im Urnerland der Lauch. Dazu passt Apfelmus.',
+  }),
+  rezept({
+    id: 'lauchwaehe', titel: 'Lauchwähe', untertitel: 'mit Speck und Käseguss',
+    kueche: 'schweiz', gang: 'hauptgang', zeit: 60, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag', 'kinder'], saison: ['herbst', 'winter'], hauptzutat: 'gemuese', wiki: 'Wähe', emoji: '🥧',
+    zutaten: [
+      z(1, '', 'kuchenteig'), z(500, 'g', 'lauch', 'in feinen Ringen'), z(100, 'g', 'speck'), z(1, 'EL', 'butter'),
+      z(100, 'g', 'gruyere', 'gerieben'),
+      gruppe('Guss', z(2, 'dl', 'milch'), z(1, 'dl', 'rahm'), z(3, '', 'eier'), z(null, '', 'salz'), z(null, '', 'pfeffer'), z(null, '', 'muskat')),
+    ],
+    schritte: [
+      'Ofen auf 220 °C vorheizen. Blech (ca. 28 cm) mit dem Teig auslegen und den Boden mit einer Gabel einstechen.',
+      'Speck in der Butter anbraten, Lauch dazugeben und 5 Minuten dünsten. Etwas auskühlen lassen.',
+      'Käse auf dem Teigboden verteilen, Lauch und Speck darübergeben.',
+      'Milch, Rahm und Eier verquirlen, würzen und über den Lauch giessen.',
+      'In der unteren Ofenhälfte 30–35 Minuten backen, bis der Guss fest und goldbraun ist.',
+    ],
+  }),
+  rezept({
+    id: 'spargeln-hollandaise', titel: 'Spargeln mit Schinken', untertitel: 'und Sauce hollandaise',
+    kueche: 'schweiz', gang: 'hauptgang', zeit: 40, aktiv: 35, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'festlich'], saison: ['fruehling'], hauptzutat: 'gemuese', wiki: 'Gemüsespargel', emoji: '🌱',
+    zutaten: [
+      z(1.5, 'kg', 'spargeln', 'weiss'), z(1, 'TL', 'zucker'), z(20, 'g', 'butter'), z(200, 'g', 'schinken', 'in Scheiben'),
+      z(100, 'g', 'rohschinken'), z(800, 'g', 'kartoffeln_fest', 'kleine, neue'),
+      gruppe('Sauce hollandaise', z(3, '', 'eier', 'nur Eigelb'), z(2, 'EL', 'weisswein'), z(150, 'g', 'butter', 'geschmolzen'),
+        z(1, 'EL', 'zitrone', 'Saft'), z(null, '', 'salz'), z(1, 'Prise', 'pfeffer')),
+    ],
+    schritte: [
+      'Spargeln vom Kopf her schälen und das holzige Ende abschneiden. Kartoffeln in der Schale in Salzwasser weich kochen.',
+      'Reichlich Wasser mit Salz, Zucker und Butter aufkochen. Spargeln darin je nach Dicke 12–15 Minuten knapp weich kochen.',
+      'Für die Sauce Eigelb und Weisswein in einer Schüssel über dem nicht kochenden Wasserbad schaumig schlagen, bis die Masse cremig ist.',
+      'Schüssel vom Wasserbad nehmen und die flüssige Butter in einem feinen Faden unter ständigem Rühren einlaufen lassen. Mit Zitronensaft, Salz und Pfeffer abschmecken.',
+      'Spargeln gut abtropfen lassen und mit Schinken, Kartoffeln und Sauce hollandaise servieren.',
+    ],
+    tipp: 'Die Spargelschalen mit etwas Wasser auskochen – das gibt einen feinen Fond für eine Spargelsuppe.',
+  }),
+  rezept({
+    id: 'fondue-vacherin', titel: 'Fondue fribourgeoise', untertitel: '100 % Vacherin, mit Kartoffeln',
+    kueche: 'schweiz', gang: 'hauptgang', zeit: 30, aktiv: 30, schwierigkeit: 2,
+    anlaesse: ['gaeste', 'festlich'], saison: ['winter'], hauptzutat: 'kaese', wiki: 'Vacherin fribourgeois', emoji: '🫕',
+    zutaten: [
+      z(800, 'g', 'vacherin', 'gerieben oder klein gewürfelt'), z(1, 'Zehe', 'knoblauch', 'halbiert'), z(1.5, 'dl', 'wasser', 'heiss'),
+      z(1, 'kg', 'kartoffeln_fest', 'klein, in der Schale gekocht'), z(null, '', 'pfeffer'), z(null, '', 'brot', 'nach Belieben'),
+    ],
+    schritte: [
+      'Kartoffeln in der Schale weich kochen und warm halten.',
+      'Caquelon mit dem Knoblauch ausreiben. Wasser hineingeben und leicht erwärmen.',
+      'Den Vacherin dazugeben und bei kleiner Hitze unter ständigem Rühren schmelzen lassen. Die Masse darf nicht kochen und nicht über 60 °C heiss werden.',
+      'Mit Pfeffer abschmecken und auf dem Rechaud bei kleinster Flamme servieren. Kartoffeln oder Brot eintunken.',
+    ],
+    tipp: 'Das Vacherin-Fondue ist milder und cremiger als moitié-moitié und wird nur mit Wasser gemacht – darum immer sanft erhitzen.',
+  }),
+  rezept({
+    id: 'tomatenfondue', titel: 'Tomatenfondue', untertitel: 'Walliser Fondue mit Tomaten, über Kartoffeln',
+    kueche: 'schweiz', gang: 'hauptgang', zeit: 35, aktiv: 30, schwierigkeit: 1,
+    anlaesse: ['gaeste', 'alltag'], saison: ['sommer', 'herbst'], hauptzutat: 'kaese', wiki: 'Käsefondue', emoji: '🍅',
+    zutaten: [
+      z(1, '', 'zwiebel', 'fein gehackt'), z(1, 'Zehe', 'knoblauch', 'gepresst'), z(1, 'EL', 'butter'), z(500, 'g', 'tomaten', 'geschält, gewürfelt'),
+      z(1, 'dl', 'weisswein'), z(600, 'g', 'raclettekaese', 'gerieben'), z(1, 'EL', 'maizena'), z(1, 'TL', 'oregano'),
+      z(1, 'kg', 'kartoffeln_fest', 'in der Schale gekocht'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Kartoffeln in der Schale weich kochen und warm halten.',
+      'Zwiebel und Knoblauch im Caquelon in der Butter andünsten. Tomaten dazugeben und 10 Minuten köcheln.',
+      'Käse mit Maizena mischen. Weisswein zu den Tomaten giessen, Käse dazugeben und unter Rühren schmelzen lassen.',
+      'Mit Oregano und Pfeffer abschmecken. Auf dem Rechaud servieren und über die Kartoffeln schöpfen.',
+    ],
+  }),
+  rezept({
+    id: 'krautstiel-gratin', titel: 'Krautstiel-Gratin', untertitel: 'Mangoldstiele in Käsesauce',
+    kueche: 'schweiz', gang: 'beilage', zeit: 45, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag'], saison: ['sommer', 'herbst'], hauptzutat: 'gemuese', wiki: 'Mangold', emoji: '🥬',
+    zutaten: [
+      z(1, 'kg', 'krautstiele'), z(30, 'g', 'butter'), z(2, 'EL', 'mehl'), z(4, 'dl', 'milch'), z(100, 'g', 'emmentaler', 'gerieben'),
+      z(null, '', 'muskat'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Stiele von den Blättern trennen, Fäden abziehen und in 4 cm lange Stücke schneiden. Blätter in Streifen schneiden.',
+      'Stiele in Salzwasser 8 Minuten knapp weich kochen, die Blätter die letzte Minute mitkochen. Abgiessen.',
+      'Ofen auf 220 °C vorheizen. Butter schmelzen, Mehl andünsten, Milch dazurühren und 5 Minuten köcheln. Würzen.',
+      'Gemüse in eine Gratinform geben, mit der Sauce übergiessen und mit Käse bestreuen.',
+      'In der oberen Ofenhälfte 15–20 Minuten goldbraun überbacken.',
+    ],
+    tipp: 'Mit einigen Schinkenstreifen in der Sauce wird daraus ein Hauptgang.',
+  }),
+  rezept({
+    id: 'schwarzwurzeln', titel: 'Schwarzwurzeln an Rahmsauce', untertitel: 'der «Winterspargel»',
+    kueche: 'schweiz', gang: 'beilage', zeit: 40, aktiv: 30, schwierigkeit: 1,
+    anlaesse: ['alltag', 'gaeste'], saison: ['winter'], hauptzutat: 'gemuese', wiki: 'Garten-Schwarzwurzel', emoji: '🥕',
+    zutaten: [
+      z(800, 'g', 'schwarzwurzeln'), z(1, 'EL', 'essig'), z(20, 'g', 'butter'), z(1, 'EL', 'mehl'), z(1.5, 'dl', 'bouillon'),
+      z(1.5, 'dl', 'rahm'), z(0.5, 'Bund', 'petersilie', 'gehackt'), z(null, '', 'muskat'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Schwarzwurzeln mit Handschuhen unter fliessendem Wasser schälen und sofort in Essigwasser legen, damit sie hell bleiben.',
+      'In 4 cm lange Stücke schneiden und in Salzwasser 12–15 Minuten weich kochen. Abgiessen.',
+      'Butter schmelzen, Mehl andünsten, Bouillon und Rahm dazurühren und 5 Minuten köcheln.',
+      'Schwarzwurzeln in die Sauce geben, mit Muskat, Salz und Pfeffer abschmecken und mit Petersilie bestreut servieren.',
+    ],
+    tipp: 'Passt wunderbar zu Kalbsbraten oder Bratwurst.',
+  }),
+  rezept({
+    id: 'rosenkohl-speck', titel: 'Rosenkohl mit Speck', untertitel: 'und Baumnüssen',
+    kueche: 'schweiz', gang: 'beilage', zeit: 25, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag', 'schnell'], saison: ['herbst', 'winter'], hauptzutat: 'gemuese', wiki: 'Rosenkohl', emoji: '🥬',
+    zutaten: [
+      z(600, 'g', 'rosenkohl'), z(100, 'g', 'speck'), z(1, '', 'schalotte', 'gehackt'), z(20, 'g', 'butter'),
+      z(40, 'g', 'baumnuesse', 'grob gehackt'), z(null, '', 'muskat'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Rosenkohl rüsten, äussere Blätter entfernen und den Strunk kreuzweise einschneiden. Grosse Röschen halbieren.',
+      'In Salzwasser 6–8 Minuten knackig kochen, abgiessen und kalt abschrecken.',
+      'Speck in der Bratpfanne knusprig braten. Butter, Schalotte und Baumnüsse dazugeben und kurz mitrösten.',
+      'Rosenkohl dazugeben, 3–4 Minuten mitbraten und mit Muskat, Salz und Pfeffer abschmecken.',
+    ],
+  }),
+  rezept({
+    id: 'knoepfli', titel: 'Knöpfli', untertitel: 'hausgemachte Spätzli, in Butter geschwenkt',
+    kueche: 'schweiz', gang: 'beilage', zeit: 45, aktiv: 30, schwierigkeit: 1,
+    anlaesse: ['alltag', 'kinder'], saison: [], hauptzutat: 'getreide', wiki: 'Spätzle', emoji: '🍝',
+    zutaten: [
+      z(500, 'g', 'dunst'), z(1, 'TL', 'salz'), z(4, '', 'eier'), z(2, 'dl', 'milch'), z(1, 'dl', 'wasser'),
+      z(30, 'g', 'butter'), z(null, '', 'muskat'),
+    ],
+    schritte: [
+      'Mehl und Salz in einer Schüssel mischen. Eier, Milch und Wasser verquirlen und dazugiessen.',
+      'Mit einer Kelle klopfen, bis der Teig glatt ist und Blasen wirft. 30 Minuten ruhen lassen.',
+      'Teig portionenweise durch ein Knöpflisieb in leicht siedendes Salzwasser streichen.',
+      'Sobald die Knöpfli an die Oberfläche steigen, mit einer Schaumkelle herausheben und kurz abtropfen lassen.',
+      'Knöpfli in der Butter schwenken, nach Belieben kurz anbraten und mit Muskat würzen.',
+    ],
+    tipp: 'Zu jedem Wild- oder Rahmgericht die perfekte Beilage. Reste einfrieren und später direkt in der Pfanne braten.',
+  }),
+  rezept({
+    id: 'randensalat', titel: 'Randensalat', untertitel: 'mit Zwiebeln und Kümmel',
+    kueche: 'schweiz', gang: 'vorspeise', zeit: 75, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['alltag'], saison: ['herbst', 'winter'], hauptzutat: 'gemuese', wiki: 'Rote Bete', emoji: '🥗',
+    zutaten: [
+      z(600, 'g', 'randen', 'roh, oder vorgekocht'), z(1, '', 'rote_zwiebel', 'fein gehackt'), z(3, 'EL', 'apfelessig'),
+      z(4, 'EL', 'oel'), z(1, 'TL', 'senf'), z(0.5, 'TL', 'kuemmel'), z(1, 'Prise', 'zucker'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+      z(0.5, 'Bund', 'schnittlauch', 'fein geschnitten'),
+    ],
+    schritte: [
+      'Rohe Randen in Salzwasser 45–60 Minuten weich kochen. Auskühlen lassen und schälen (Handschuhe tragen).',
+      'Randen in feine Scheiben oder Stängeli schneiden.',
+      'Essig, Senf, Zucker, Kümmel, Salz und Pfeffer verrühren, Öl darunterschlagen und Zwiebel beifügen.',
+      'Randen mit der Sauce mischen und mindestens 30 Minuten ziehen lassen. Mit Schnittlauch bestreuen.',
+    ],
+    tipp: 'Mit einem geriebenen Apfel und etwas Meerrettich wird der Salat frischer.',
+  }),
+  rezept({
+    id: 'bohnensalat', titel: 'Bohnensalat', untertitel: 'mit Zwiebeln und Bohnenkraut',
+    kueche: 'schweiz', gang: 'vorspeise', zeit: 30, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['alltag', 'schnell'], saison: ['sommer'], hauptzutat: 'gemuese', wiki: 'Gartenbohne', emoji: '🥗',
+    zutaten: [
+      z(600, 'g', 'bohnen'), z(1, '', 'zwiebel', 'fein gehackt'), z(1, 'Zweig', 'bohnenkraut'), z(3, 'EL', 'essig'),
+      z(5, 'EL', 'oel'), z(1, 'TL', 'senf'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Bohnen rüsten und in Salzwasser mit dem Bohnenkraut 8–10 Minuten knackig kochen. Abgiessen und kurz abschrecken.',
+      'Essig, Senf, Salz und Pfeffer verrühren, Öl darunterschlagen. Zwiebel beifügen.',
+      'Bohnen noch lauwarm mit der Sauce mischen und 20 Minuten ziehen lassen.',
+    ],
+  }),
+  rezept({
+    id: 'rueeblisalat', titel: 'Rüeblisalat', untertitel: 'mit Apfel und Zitrone',
+    kueche: 'schweiz', gang: 'vorspeise', zeit: 15, aktiv: 15, schwierigkeit: 1,
+    anlaesse: ['schnell', 'kinder', 'alltag'], saison: [], hauptzutat: 'gemuese', wiki: 'Karotte', emoji: '🥕',
+    zutaten: [
+      z(500, 'g', 'rueebli'), z(1, '', 'aepfel'), z(1, '', 'zitrone', 'Saft'), z(3, 'EL', 'oel'), z(1, 'TL', 'honig'),
+      z(30, 'g', 'baumnuesse', 'gehackt'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Rüebli schälen und an der Bircherraffel fein reiben. Apfel mit der Schale dazureiben.',
+      'Zitronensaft, Honig, Salz und Pfeffer verrühren und Öl darunterschlagen.',
+      'Sauce sofort unter die Rüebli mischen, damit der Apfel nicht braun wird. Mit Baumnüssen bestreuen.',
+    ],
+  }),
+  rezept({
+    id: 'braegel', titel: 'Brägel', untertitel: 'Bratkartoffeln mit Zwiebeln',
+    kueche: 'schweiz', gang: 'beilage', zeit: 40, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['alltag', 'resten'], saison: [], hauptzutat: 'kartoffeln', wiki: 'Bratkartoffeln', emoji: '🥔',
+    zutaten: [
+      z(1, 'kg', 'kartoffeln_fest', 'am Vortag in der Schale gekocht'), z(3, 'EL', 'bratbutter'), z(1, '', 'zwiebel', 'in Streifen'),
+      z(1, 'Zweig', 'rosmarin', 'nach Belieben'), z(null, '', 'salz'), z(null, '', 'pfeffer'), z(null, '', 'paprika'),
+    ],
+    schritte: [
+      'Kartoffeln schälen und in 5 mm dicke Scheiben schneiden.',
+      'Bratbutter in einer grossen Bratpfanne erhitzen. Kartoffeln in einer Lage hineingeben und 8 Minuten braten, ohne zu rühren.',
+      'Wenden, Zwiebel und Rosmarin dazugeben und weitere 8–10 Minuten goldbraun braten.',
+      'Mit Salz, Pfeffer und Paprika würzen.',
+    ],
+  }),
+  rezept({
+    id: 'glasierte-rueebli', titel: 'Glasierte Rüebli', untertitel: 'mit Butter und Petersilie',
+    kueche: 'schweiz', gang: 'beilage', zeit: 25, aktiv: 10, schwierigkeit: 1,
+    anlaesse: ['alltag', 'kinder', 'schnell'], saison: [], hauptzutat: 'gemuese', wiki: 'Karotte', emoji: '🥕',
+    zutaten: [
+      z(600, 'g', 'rueebli', 'in Stängeli oder Rädchen'), z(20, 'g', 'butter'), z(1, 'TL', 'zucker'), z(1, 'dl', 'bouillon'),
+      z(0.5, 'Bund', 'petersilie', 'gehackt'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Rüebli mit Butter, Zucker und Bouillon in eine Pfanne geben.',
+      'Zugedeckt bei mittlerer Hitze 10–12 Minuten knapp weich dünsten.',
+      'Deckel abnehmen und die Flüssigkeit unter Schwenken einkochen, bis die Rüebli glänzen. Würzen und mit Petersilie bestreuen.',
+    ],
+  }),
+  rezept({
+    id: 'apfelroesti', titel: 'Apfelrösti', untertitel: 'Brot und Äpfel in Butter gebraten',
+    kueche: 'schweiz', gang: 'hauptgang', zeit: 25, aktiv: 25, schwierigkeit: 1,
+    anlaesse: ['resten', 'kinder', 'schnell'], saison: ['herbst', 'winter'], hauptzutat: 'suess', wiki: 'Apfelrösti', emoji: '🍎',
+    zutaten: [
+      z(250, 'g', 'brot', 'altbacken, in dünnen Scheiben'), z(60, 'g', 'butter'), z(4, '', 'aepfel', 'in Schnitzen'),
+      z(3, 'EL', 'zucker'), z(1, 'TL', 'zimt'), z(50, 'g', 'rosinen'), z(1, 'dl', 'milch', 'nach Belieben'),
+    ],
+    schritte: [
+      'Butter in einer grossen Bratpfanne erhitzen und das Brot darin unter Wenden goldbraun rösten.',
+      'Äpfel und Rosinen dazugeben und 5–8 Minuten mitbraten, bis die Äpfel weich sind. Bei Bedarf mit etwas Milch befeuchten.',
+      'Zucker und Zimt mischen, darüberstreuen und kurz karamellisieren lassen.',
+      'Heiss mit Milchkaffee oder Vanillesauce servieren.',
+    ],
+    tipp: 'Ein klassisches Znacht aus Resten – so wird kein Brot weggeworfen.',
+  }),
+  rezept({
+    id: 'kirschenmichel', titel: 'Chriesiprägel', untertitel: 'Kirschenmichel – Brotauflauf mit Kirschen',
+    kueche: 'schweiz', gang: 'dessert', zeit: 70, aktiv: 20, schwierigkeit: 1,
+    anlaesse: ['resten', 'kinder'], saison: ['sommer'], hauptzutat: 'suess', wiki: 'Kirschenmichel', emoji: '🍒',
+    zutaten: [
+      z(250, 'g', 'brot', 'altbacken, gewürfelt'), z(4, 'dl', 'milch', 'warm'), z(60, 'g', 'butter', 'weich'), z(80, 'g', 'zucker'),
+      z(3, '', 'eier', 'getrennt'), z(50, 'g', 'mandeln'), z(1, 'TL', 'zimt'), z(600, 'g', 'kirschen', 'entsteint'),
+      z(1, 'EL', 'kirsch', 'nach Belieben'), z(null, '', 'puderzucker'),
+    ],
+    schritte: [
+      'Brot mit der warmen Milch übergiessen und 15 Minuten einweichen lassen.',
+      'Ofen auf 180 °C vorheizen. Butter, Zucker und Eigelb schaumig rühren. Brot, Mandeln, Zimt und Kirsch daruntermischen.',
+      'Eiweiss steif schlagen und mit den Kirschen sorgfältig unter die Masse ziehen.',
+      'In eine ausgebutterte Auflaufform füllen und in der Mitte des Ofens ca. 45 Minuten backen.',
+      'Mit Puderzucker bestäuben und warm mit Vanillesauce servieren.',
+    ],
+  }),
+  rezept({
+    id: 'soupe-de-chalet', titel: 'Soupe de chalet', untertitel: 'Freiburger Alphüttensuppe mit Teigwaren und Käse',
+    kueche: 'schweiz', gang: 'suppe', zeit: 45, aktiv: 25, schwierigkeit: 1,
+    anlaesse: ['alltag', 'gaeste'], saison: ['herbst', 'winter'], hauptzutat: 'gemuese', emoji: '🍲',
+    zutaten: [
+      z(1, '', 'zwiebel', 'gehackt'), z(1, '', 'lauch', 'in Ringen'), z(2, '', 'rueebli', 'gewürfelt'), z(300, 'g', 'kartoffeln_mehlig', 'gewürfelt'),
+      z(200, 'g', 'spinat'), z(30, 'g', 'butter'), z(1.2, 'l', 'bouillon'), z(100, 'g', 'hoernli'), z(2, 'dl', 'milch'),
+      z(1, 'dl', 'rahm'), z(150, 'g', 'gruyere', 'gerieben'), z(null, '', 'salz'), z(null, '', 'pfeffer'),
+    ],
+    schritte: [
+      'Zwiebel und Lauch in der Butter andünsten. Rüebli und Kartoffeln kurz mitdünsten.',
+      'Bouillon dazugiessen und 15 Minuten köcheln.',
+      'Hörnli und Spinat dazugeben und weitere 10 Minuten köcheln, bis die Teigwaren weich sind.',
+      'Milch und Rahm dazugiessen, aufkochen und abschmecken.',
+      'Käse in die Teller verteilen und die heisse Suppe darüberschöpfen. Mit Brot servieren.',
+    ],
+    tipp: 'In der Gruyère-Region wird die Suppe gerne mit Alpkäse und frischem Bauernbrot gegessen – ein ganzes Essen.',
+  }),
+];
